@@ -1,0 +1,1360 @@
+{
+  "variablesMP": [
+    {
+      "ID": "LOGISTICS_EDGE_JOB",
+      "Options": [
+        {
+          "key": "ship_date",
+          "value": "2025-12-01"
+        },
+        {
+          "key": "carrier_filter",
+          "value": "UPS"
+        }
+      ]
+    }
+  ],
+  "connectionDetailsMP": [
+    {
+      "ID": 5,
+      "Options": [
+        {
+          "key": "driver",
+          "value": "oracle.jdbc.OracleDriver"
+        },
+        {
+          "key": "url",
+          "value": "jdbc:oracle:thin:@ora-fin:1521/FINPDB"
+        },
+        {
+          "key": "user",
+          "value": "log_etl"
+        },
+        {
+          "key": "password",
+          "value": "REDACTED"
+        }
+      ]
+    },
+    {
+      "ID": 6,
+      "Options": [
+        {
+          "key": "driver",
+          "value": "org.postgresql.Driver"
+        },
+        {
+          "key": "url",
+          "value": "jdbc:postgresql://pg-ops:5432/ops"
+        },
+        {
+          "key": "user",
+          "value": "log_etl"
+        },
+        {
+          "key": "password",
+          "value": "REDACTED"
+        }
+      ]
+    }
+  ],
+  "srcDFsOptionsMP": [
+    {
+      "ID": "900000001.OPTIONS",
+      "Options": [
+        {
+          "key": "query",
+          "value": "SELECT shipment_id, order_id, carrier, ship_date, delivered_date, weight_kg, origin_dc, dest_zip, status, year, date FROM shipments WHERE ship_date >= DATE '${ship_date}' AND run_id = '${run_id}'"
+        },
+        {
+          "key": "partitionColumn",
+          "value": "shipment_id"
+        },
+        {
+          "key": "lowerBound",
+          "value": 1
+        },
+        {
+          "key": "upperBound",
+          "value": 50000000
+        },
+        {
+          "key": "numPartitions",
+          "value": 16
+        },
+        {
+          "key": "fetchsize",
+          "value": 20000
+        }
+      ]
+    },
+    {
+      "ID": "900000002.OPTIONS",
+      "Options": [
+        {
+          "key": "query",
+          "value": "SELECT dc_id, dc_name, region, capacity FROM dcs"
+        }
+      ]
+    },
+    {
+      "ID": "900000003.OPTIONS",
+      "Options": [
+        {
+          "key": "query",
+          "value": "SELECT carrier, zone, rate_per_kg, valid_from FROM carrier_rates"
+        }
+      ]
+    }
+  ],
+  "derivedDfPipelineMappingMap": [
+    {
+      "ID": "ship_base_df",
+      "Options": [
+        {
+          "key": "col(shipments_df.shipment_id).alias(shipment_id)"
+        },
+        {
+          "key": "col(shipments_df.order_id).alias(order_id)"
+        },
+        {
+          "key": "col(shipments_df.carrier).alias(carrier)"
+        },
+        {
+          "key": "col(shipments_df.ship_date).alias(ship_date)"
+        },
+        {
+          "key": "col(shipments_df.delivered_date).alias(delivered_date)"
+        },
+        {
+          "key": "col(shipments_df.weight_kg).alias(weight_kg)"
+        },
+        {
+          "key": "col(shipments_df.origin_dc).alias(origin_dc)"
+        },
+        {
+          "key": "col(shipments_df.dest_zip).alias(dest_zip)"
+        },
+        {
+          "key": "col(shipments_df.status).alias(status)"
+        },
+        {
+          "key": "col(shipments_df.year).alias(year)"
+        },
+        {
+          "key": "col(shipments_df.date).alias(date)"
+        },
+        {
+          "key": "expr(DATEDIFF(shipments_df.delivered_date, shipments_df.ship_date)).alias(transit_days)"
+        },
+        {
+          "key": "expr(CASE WHEN shipments_df.delivered_date > shipments_df.ship_date + INTERVAL 5 DAYS THEN 1 ELSE 0 END).alias(is_late)"
+        },
+        {
+          "key": "expr(shipments_df.year).alias(ship_year)"
+        }
+      ]
+    },
+    {
+      "ID": "ship_base_df.srcFilter",
+      "Options": [
+        {
+          "key": "expr(shipments_df.carrier == '${carrier_filter}')"
+        },
+        {
+          "key": "expr(shipments_df.delivered_date <= CURRENT_DATE)"
+        }
+      ]
+    },
+    {
+      "ID": "ship_typed_df",
+      "Options": [
+        {
+          "key": "col(ship_base_df.shipment_id).alias(shipment_id)"
+        },
+        {
+          "key": "col(ship_base_df.weight_kg).alias(weight_kg).cast('int')"
+        },
+        {
+          "key": "col(ship_base_df.carrier).alias(carrier)"
+        },
+        {
+          "key": "col(shipments_df.origin_dc).alias(origin_dc)"
+        },
+        {
+          "key": "col(ship_base_df.transit_days).alias(transit_days)"
+        },
+        {
+          "key": "col(ship_base_df.is_late).alias(is_late)"
+        },
+        {
+          "key": "col(ship_base_df.date).alias(ship_day)"
+        },
+        {
+          "key": "expr(ship_base_df.transit_days * 24).alias(transit_days)"
+        }
+      ]
+    },
+    {
+      "ID": "late_df",
+      "Options": [
+        {
+          "key": "col(ship_base_df.shipment_id).alias(shipment_id)"
+        },
+        {
+          "key": "col(ship_base_df.carrier).alias(carrier)"
+        },
+        {
+          "key": "col(ship_base_df.transit_days).alias(transit_days)"
+        }
+      ]
+    },
+    {
+      "ID": "late_df.srcFilter",
+      "Options": [
+        {
+          "key": "expr(ship_base_df.is_late == 1)"
+        }
+      ]
+    },
+    {
+      "ID": "ontime_df",
+      "Options": [
+        {
+          "key": "col(ship_base_df.carrier).alias(carrier)"
+        },
+        {
+          "key": "col(ship_base_df.shipment_id).alias(shipment_id)"
+        },
+        {
+          "key": "col(ship_base_df.transit_days).alias(transit_days)"
+        }
+      ]
+    },
+    {
+      "ID": "ontime_df.srcFilter",
+      "Options": [
+        {
+          "key": "expr(ship_base_df.is_late == 0)"
+        }
+      ]
+    },
+    {
+      "ID": "all_ship_df.sourceA",
+      "Options": [
+        {
+          "key": "col(late_df.shipment_id).alias(shipment_id)"
+        },
+        {
+          "key": "col(late_df.carrier).alias(carrier)"
+        },
+        {
+          "key": "col(late_df.transit_days).alias(transit_days)"
+        }
+      ]
+    },
+    {
+      "ID": "all_ship_df.sourceB",
+      "Options": [
+        {
+          "key": "col(ontime_df.carrier).alias(carrier)"
+        },
+        {
+          "key": "col(ontime_df.shipment_id).alias(shipment_id)"
+        },
+        {
+          "key": "col(ontime_df.transit_days).alias(transit_days)"
+        }
+      ]
+    },
+    {
+      "ID": "ship_dc_df",
+      "Options": [
+        {
+          "key": "col(ship_base_df.shipment_id).alias(shipment_id)"
+        },
+        {
+          "key": "col(dcs_df.dc_name).alias(dc_name)"
+        },
+        {
+          "key": "col(dcs_df.region).alias(region)"
+        }
+      ]
+    },
+    {
+      "ID": "rated_df",
+      "Options": [
+        {
+          "key": "col(ship_base_df.shipment_id).alias(shipment_id)"
+        },
+        {
+          "key": "col(ship_base_df.weight_kg).alias(weight_kg)"
+        },
+        {
+          "key": "expr(ship_base_df.weight_kg * rates_df.rate_per_kg).alias(freight_cost)"
+        }
+      ]
+    },
+    {
+      "ID": "rated_df.joinExpression",
+      "Options": [
+        {
+          "key": "expr(ship_base_df.carrier == rates_df.carrier AND ship_base_df.ship_date BETWEEN rates_df.valid_from AND DATE '9999-12-31')"
+        }
+      ]
+    },
+    {
+      "ID": "range_join_df",
+      "Options": [
+        {
+          "key": "col(ship_base_df.shipment_id).alias(shipment_id)"
+        },
+        {
+          "key": "col(rates_df.zone).alias(zone)"
+        }
+      ]
+    },
+    {
+      "ID": "range_join_df.joinExpression",
+      "Options": [
+        {
+          "key": "expr(ship_base_df.weight_kg BETWEEN rates_df.rate_per_kg AND rates_df.rate_per_kg * 10)"
+        }
+      ]
+    },
+    {
+      "ID": "score_00",
+      "Options": [
+        {
+          "key": "col(rated_df.shipment_id).alias(shipment_id)"
+        },
+        {
+          "key": "expr(rated_df.freight_cost).alias(score)"
+        }
+      ]
+    },
+    {
+      "ID": "score_01",
+      "Options": [
+        {
+          "key": "col(score_00.shipment_id).alias(shipment_id)"
+        },
+        {
+          "key": "expr(score_00.score * 1.01 + score_00.score * 0.5 - score_00.score / 3).alias(score)"
+        }
+      ]
+    },
+    {
+      "ID": "score_02",
+      "Options": [
+        {
+          "key": "col(score_01.shipment_id).alias(shipment_id)"
+        },
+        {
+          "key": "expr(score_01.score * 1.01 + score_01.score * 0.5 - score_01.score / 3).alias(score)"
+        }
+      ]
+    },
+    {
+      "ID": "score_03",
+      "Options": [
+        {
+          "key": "col(score_02.shipment_id).alias(shipment_id)"
+        },
+        {
+          "key": "expr(score_02.score * 1.01 + score_02.score * 0.5 - score_02.score / 3).alias(score)"
+        }
+      ]
+    },
+    {
+      "ID": "score_04",
+      "Options": [
+        {
+          "key": "col(score_03.shipment_id).alias(shipment_id)"
+        },
+        {
+          "key": "expr(score_03.score * 1.01 + score_03.score * 0.5 - score_03.score / 3).alias(score)"
+        }
+      ]
+    },
+    {
+      "ID": "score_05",
+      "Options": [
+        {
+          "key": "col(score_04.shipment_id).alias(shipment_id)"
+        },
+        {
+          "key": "expr(score_04.score * 1.01 + score_04.score * 0.5 - score_04.score / 3).alias(score)"
+        }
+      ]
+    },
+    {
+      "ID": "score_06",
+      "Options": [
+        {
+          "key": "col(score_05.shipment_id).alias(shipment_id)"
+        },
+        {
+          "key": "expr(score_05.score * 1.01 + score_05.score * 0.5 - score_05.score / 3).alias(score)"
+        }
+      ]
+    },
+    {
+      "ID": "score_07",
+      "Options": [
+        {
+          "key": "col(score_06.shipment_id).alias(shipment_id)"
+        },
+        {
+          "key": "expr(score_06.score * 1.01 + score_06.score * 0.5 - score_06.score / 3).alias(score)"
+        }
+      ]
+    },
+    {
+      "ID": "score_08",
+      "Options": [
+        {
+          "key": "col(score_07.shipment_id).alias(shipment_id)"
+        },
+        {
+          "key": "expr(score_07.score * 1.01 + score_07.score * 0.5 - score_07.score / 3).alias(score)"
+        }
+      ]
+    },
+    {
+      "ID": "score_09",
+      "Options": [
+        {
+          "key": "col(score_08.shipment_id).alias(shipment_id)"
+        },
+        {
+          "key": "expr(score_08.score * 1.01 + score_08.score * 0.5 - score_08.score / 3).alias(score)"
+        }
+      ]
+    },
+    {
+      "ID": "score_10",
+      "Options": [
+        {
+          "key": "col(score_09.shipment_id).alias(shipment_id)"
+        },
+        {
+          "key": "expr(score_09.score * 1.01 + score_09.score * 0.5 - score_09.score / 3).alias(score)"
+        }
+      ]
+    },
+    {
+      "ID": "score_11",
+      "Options": [
+        {
+          "key": "col(score_10.shipment_id).alias(shipment_id)"
+        },
+        {
+          "key": "expr(score_10.score * 1.01 + score_10.score * 0.5 - score_10.score / 3).alias(score)"
+        }
+      ]
+    },
+    {
+      "ID": "score_12",
+      "Options": [
+        {
+          "key": "col(score_11.shipment_id).alias(shipment_id)"
+        },
+        {
+          "key": "expr(score_11.score * 1.01 + score_11.score * 0.5 - score_11.score / 3).alias(score)"
+        }
+      ]
+    },
+    {
+      "ID": "score_13",
+      "Options": [
+        {
+          "key": "col(score_12.shipment_id).alias(shipment_id)"
+        },
+        {
+          "key": "expr(score_12.score * 1.01 + score_12.score * 0.5 - score_12.score / 3).alias(score)"
+        }
+      ]
+    },
+    {
+      "ID": "score_14",
+      "Options": [
+        {
+          "key": "col(score_13.shipment_id).alias(shipment_id)"
+        },
+        {
+          "key": "expr(score_13.score * 1.01 + score_13.score * 0.5 - score_13.score / 3).alias(score)"
+        }
+      ]
+    },
+    {
+      "ID": "comma_join_sql_df.query",
+      "Options": [
+        {
+          "key": "SELECT s.shipment_id, d.region FROM ship_base_df s, dcs_df d WHERE s.origin_dc = d.dc_id"
+        }
+      ]
+    },
+    {
+      "ID": "top_sql_df.query",
+      "Options": [
+        {
+          "key": "SELECT DISTINCT carrier, dest_zip, transit_days FROM ship_base_df WHERE transit_days > 3 LIMIT 100"
+        }
+      ]
+    },
+    {
+      "ID": "undeclared_sql_df.query",
+      "Options": [
+        {
+          "key": "SELECT s.shipment_id, r.zone FROM ship_base_df s JOIN rates_df r ON s.carrier = r.carrier"
+        }
+      ]
+    },
+    {
+      "ID": "old_route_df",
+      "Options": [
+        {
+          "key": "col(ship_base_df.shipment_id).alias(shipment_id)"
+        }
+      ]
+    }
+  ],
+  "derivedDfPipelineMapSrcMap": [
+    {
+      "ID": "ship_base_df",
+      "Options": [
+        {
+          "key": "source",
+          "value": "shipments_df"
+        }
+      ]
+    },
+    {
+      "ID": "ship_typed_df",
+      "Options": [
+        {
+          "key": "source",
+          "value": "ship_base_df"
+        }
+      ]
+    },
+    {
+      "ID": "late_df",
+      "Options": [
+        {
+          "key": "source",
+          "value": "ship_base_df"
+        }
+      ]
+    },
+    {
+      "ID": "ontime_df",
+      "Options": [
+        {
+          "key": "source",
+          "value": "ship_base_df"
+        }
+      ]
+    },
+    {
+      "ID": "score_00",
+      "Options": [
+        {
+          "key": "source",
+          "value": "rated_df"
+        }
+      ]
+    },
+    {
+      "ID": "score_01",
+      "Options": [
+        {
+          "key": "source",
+          "value": "score_00"
+        }
+      ]
+    },
+    {
+      "ID": "score_02",
+      "Options": [
+        {
+          "key": "source",
+          "value": "score_01"
+        }
+      ]
+    },
+    {
+      "ID": "score_03",
+      "Options": [
+        {
+          "key": "source",
+          "value": "score_02"
+        }
+      ]
+    },
+    {
+      "ID": "score_04",
+      "Options": [
+        {
+          "key": "source",
+          "value": "score_03"
+        }
+      ]
+    },
+    {
+      "ID": "score_05",
+      "Options": [
+        {
+          "key": "source",
+          "value": "score_04"
+        }
+      ]
+    },
+    {
+      "ID": "score_06",
+      "Options": [
+        {
+          "key": "source",
+          "value": "score_05"
+        }
+      ]
+    },
+    {
+      "ID": "score_07",
+      "Options": [
+        {
+          "key": "source",
+          "value": "score_06"
+        }
+      ]
+    },
+    {
+      "ID": "score_08",
+      "Options": [
+        {
+          "key": "source",
+          "value": "score_07"
+        }
+      ]
+    },
+    {
+      "ID": "score_09",
+      "Options": [
+        {
+          "key": "source",
+          "value": "score_08"
+        }
+      ]
+    },
+    {
+      "ID": "score_10",
+      "Options": [
+        {
+          "key": "source",
+          "value": "score_09"
+        }
+      ]
+    },
+    {
+      "ID": "score_11",
+      "Options": [
+        {
+          "key": "source",
+          "value": "score_10"
+        }
+      ]
+    },
+    {
+      "ID": "score_12",
+      "Options": [
+        {
+          "key": "source",
+          "value": "score_11"
+        }
+      ]
+    },
+    {
+      "ID": "score_13",
+      "Options": [
+        {
+          "key": "source",
+          "value": "score_12"
+        }
+      ]
+    },
+    {
+      "ID": "score_14",
+      "Options": [
+        {
+          "key": "source",
+          "value": "score_13"
+        }
+      ]
+    }
+  ],
+  "derivedDfPipelineJoiSrcMap": [
+    {
+      "ID": "all_ship_df",
+      "Options": [
+        {
+          "key": "sourceA",
+          "value": "late_df"
+        },
+        {
+          "key": "sourceB",
+          "value": "ontime_df"
+        }
+      ]
+    },
+    {
+      "ID": "ship_dc_df",
+      "Options": [
+        {
+          "key": "joinType",
+          "value": "left_outer"
+        },
+        {
+          "key": "sourceA",
+          "value": "ship_base_df"
+        },
+        {
+          "key": "sourceB",
+          "value": "dcs_df"
+        }
+      ]
+    },
+    {
+      "ID": "rated_df",
+      "Options": [
+        {
+          "key": "joinType",
+          "value": "inner"
+        },
+        {
+          "key": "sourceA",
+          "value": "ship_base_df"
+        },
+        {
+          "key": "sourceB",
+          "value": "rates_df"
+        }
+      ]
+    },
+    {
+      "ID": "range_join_df",
+      "Options": [
+        {
+          "key": "joinType",
+          "value": "inner"
+        },
+        {
+          "key": "sourceA",
+          "value": "ship_base_df"
+        },
+        {
+          "key": "sourceB",
+          "value": "rates_df"
+        }
+      ]
+    }
+  ],
+  "sourceDfPipeline": [
+    {
+      "ID": "shipments_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "jdbc"
+        },
+        {
+          "key": "connection",
+          "value": 5
+        },
+        {
+          "key": "source",
+          "value": 900000001
+        }
+      ]
+    },
+    {
+      "ID": "dcs_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "jdbc"
+        },
+        {
+          "key": "connection",
+          "value": 6
+        },
+        {
+          "key": "source",
+          "value": 900000002
+        }
+      ]
+    },
+    {
+      "ID": "rates_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "jdbc"
+        },
+        {
+          "key": "connection",
+          "value": 6
+        },
+        {
+          "key": "source",
+          "value": 900000003
+        }
+      ]
+    }
+  ],
+  "derivedDfPipeline": [
+    {
+      "ID": "ship_base_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "map"
+        }
+      ]
+    },
+    {
+      "ID": "ship_typed_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "map"
+        }
+      ]
+    },
+    {
+      "ID": "late_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "map"
+        }
+      ]
+    },
+    {
+      "ID": "ontime_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "map"
+        }
+      ]
+    },
+    {
+      "ID": "all_ship_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "union"
+        }
+      ]
+    },
+    {
+      "ID": "ship_dc_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "join"
+        }
+      ]
+    },
+    {
+      "ID": "rated_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "join"
+        }
+      ]
+    },
+    {
+      "ID": "range_join_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "join"
+        }
+      ]
+    },
+    {
+      "ID": "score_00",
+      "Options": [
+        {
+          "key": "type",
+          "value": "map"
+        }
+      ]
+    },
+    {
+      "ID": "score_01",
+      "Options": [
+        {
+          "key": "type",
+          "value": "map"
+        }
+      ]
+    },
+    {
+      "ID": "score_02",
+      "Options": [
+        {
+          "key": "type",
+          "value": "map"
+        }
+      ]
+    },
+    {
+      "ID": "score_03",
+      "Options": [
+        {
+          "key": "type",
+          "value": "map"
+        }
+      ]
+    },
+    {
+      "ID": "score_04",
+      "Options": [
+        {
+          "key": "type",
+          "value": "map"
+        }
+      ]
+    },
+    {
+      "ID": "score_05",
+      "Options": [
+        {
+          "key": "type",
+          "value": "map"
+        }
+      ]
+    },
+    {
+      "ID": "score_06",
+      "Options": [
+        {
+          "key": "type",
+          "value": "map"
+        }
+      ]
+    },
+    {
+      "ID": "score_07",
+      "Options": [
+        {
+          "key": "type",
+          "value": "map"
+        }
+      ]
+    },
+    {
+      "ID": "score_08",
+      "Options": [
+        {
+          "key": "type",
+          "value": "map"
+        }
+      ]
+    },
+    {
+      "ID": "score_09",
+      "Options": [
+        {
+          "key": "type",
+          "value": "map"
+        }
+      ]
+    },
+    {
+      "ID": "score_10",
+      "Options": [
+        {
+          "key": "type",
+          "value": "map"
+        }
+      ]
+    },
+    {
+      "ID": "score_11",
+      "Options": [
+        {
+          "key": "type",
+          "value": "map"
+        }
+      ]
+    },
+    {
+      "ID": "score_12",
+      "Options": [
+        {
+          "key": "type",
+          "value": "map"
+        }
+      ]
+    },
+    {
+      "ID": "score_13",
+      "Options": [
+        {
+          "key": "type",
+          "value": "map"
+        }
+      ]
+    },
+    {
+      "ID": "score_14",
+      "Options": [
+        {
+          "key": "type",
+          "value": "map"
+        }
+      ]
+    },
+    {
+      "ID": "comma_join_sql_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "sql"
+        }
+      ]
+    },
+    {
+      "ID": "top_sql_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "sql"
+        }
+      ]
+    },
+    {
+      "ID": "undeclared_sql_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "sql"
+        }
+      ]
+    }
+  ],
+  "outputDfPipeline": [
+    {
+      "ID": "all_ship_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "parquet"
+        },
+        {
+          "key": "target",
+          "value": 9001001
+        }
+      ]
+    },
+    {
+      "ID": "ship_typed_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "jdbc"
+        },
+        {
+          "key": "target",
+          "value": 9001002
+        },
+        {
+          "key": "connection",
+          "value": 6
+        }
+      ]
+    },
+    {
+      "ID": "score_14",
+      "Options": [
+        {
+          "key": "type",
+          "value": "jdbc"
+        },
+        {
+          "key": "target",
+          "value": 9001003
+        },
+        {
+          "key": "connection",
+          "value": 6
+        }
+      ]
+    },
+    {
+      "ID": "ship_dc_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "parquet"
+        },
+        {
+          "key": "target",
+          "value": 9001004
+        }
+      ]
+    },
+    {
+      "ID": "comma_join_sql_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "parquet"
+        },
+        {
+          "key": "target",
+          "value": 9001005
+        }
+      ]
+    },
+    {
+      "ID": "top_sql_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "parquet"
+        },
+        {
+          "key": "target",
+          "value": 9001006
+        }
+      ]
+    },
+    {
+      "ID": "range_join_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "parquet"
+        },
+        {
+          "key": "target",
+          "value": 9001007
+        }
+      ]
+    },
+    {
+      "ID": "undeclared_sql_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "parquet"
+        },
+        {
+          "key": "target",
+          "value": 9001008
+        }
+      ]
+    }
+  ],
+  "tgtDFsMP": [
+    {
+      "ID": "9001001.FORMAT",
+      "Options": [
+        {
+          "key": "parquet"
+        }
+      ]
+    },
+    {
+      "ID": "9001001.TABLE",
+      "Options": [
+        {
+          "key": "/data/out/logistics/all_shipments"
+        }
+      ]
+    },
+    {
+      "ID": "9001002.FORMAT",
+      "Options": [
+        {
+          "key": "jdbc"
+        }
+      ]
+    },
+    {
+      "ID": "9001002.TABLE",
+      "Options": [
+        {
+          "key": "log_shipments_typed"
+        }
+      ]
+    },
+    {
+      "ID": "9001003.FORMAT",
+      "Options": [
+        {
+          "key": "jdbc"
+        }
+      ]
+    },
+    {
+      "ID": "9001003.TABLE",
+      "Options": [
+        {
+          "key": "log_freight_score"
+        }
+      ]
+    },
+    {
+      "ID": "9001004.FORMAT",
+      "Options": [
+        {
+          "key": "parquet"
+        }
+      ]
+    },
+    {
+      "ID": "9001004.TABLE",
+      "Options": [
+        {
+          "key": "/data/out/logistics/ship_dc"
+        }
+      ]
+    },
+    {
+      "ID": "9001005.FORMAT",
+      "Options": [
+        {
+          "key": "parquet"
+        }
+      ]
+    },
+    {
+      "ID": "9001005.TABLE",
+      "Options": [
+        {
+          "key": "/data/out/logistics/ship_region"
+        }
+      ]
+    },
+    {
+      "ID": "9001006.FORMAT",
+      "Options": [
+        {
+          "key": "parquet"
+        }
+      ]
+    },
+    {
+      "ID": "9001006.TABLE",
+      "Options": [
+        {
+          "key": "/data/out/logistics/top_lanes"
+        }
+      ]
+    },
+    {
+      "ID": "9001007.FORMAT",
+      "Options": [
+        {
+          "key": "parquet"
+        }
+      ]
+    },
+    {
+      "ID": "9001007.TABLE",
+      "Options": [
+        {
+          "key": "/data/out/logistics/zones"
+        }
+      ]
+    },
+    {
+      "ID": "9001008.FORMAT",
+      "Options": [
+        {
+          "key": "parquet"
+        }
+      ]
+    },
+    {
+      "ID": "9001008.TABLE",
+      "Options": [
+        {
+          "key": "/data/out/logistics/zones2"
+        }
+      ]
+    }
+  ],
+  "tgtDFsOptionsMP": [
+    {
+      "ID": "9001001.OPTIONS",
+      "Options": [
+        {
+          "key": "mode",
+          "value": "overwrite"
+        }
+      ]
+    },
+    {
+      "ID": "9001002.OPTIONS",
+      "Options": [
+        {
+          "key": "mode",
+          "value": "overwrite"
+        }
+      ]
+    },
+    {
+      "ID": "9001004.OPTIONS",
+      "Options": [
+        {
+          "key": "mode",
+          "value": "overwrite"
+        }
+      ]
+    },
+    {
+      "ID": "9001005.OPTIONS",
+      "Options": [
+        {
+          "key": "mode",
+          "value": "overwrite"
+        }
+      ]
+    },
+    {
+      "ID": "9001006.OPTIONS",
+      "Options": [
+        {
+          "key": "mode",
+          "value": "overwrite"
+        }
+      ]
+    },
+    {
+      "ID": "9001007.OPTIONS",
+      "Options": [
+        {
+          "key": "mode",
+          "value": "overwrite"
+        }
+      ]
+    },
+    {
+      "ID": "9001008.OPTIONS",
+      "Options": [
+        {
+          "key": "mode",
+          "value": "overwrite"
+        }
+      ]
+    }
+  ]
+}

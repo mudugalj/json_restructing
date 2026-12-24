@@ -1,0 +1,227 @@
+{
+  "variablesMP": [
+    {
+      "ID": "CUSTOMER_LTV_JOB",
+      "Options": [
+        {
+          "key": "as_of_date",
+          "value": "2025-12-31"
+        },
+        {
+          "key": "market",
+          "value": "US"
+        }
+      ]
+    }
+  ],
+  "connectionDetailsMP": [
+    {
+      "ID": 10,
+      "Options": [
+        {
+          "key": "driver",
+          "value": "org.postgresql.Driver"
+        },
+        {
+          "key": "url",
+          "value": "jdbc:postgresql://pg-ops:5432/ops"
+        },
+        {
+          "key": "user",
+          "value": "crm_etl"
+        },
+        {
+          "key": "password",
+          "value": "REDACTED"
+        },
+        {
+          "key": "fetchsize",
+          "value": 10000
+        }
+      ]
+    },
+    {
+      "ID": 30,
+      "Options": [
+        {
+          "key": "driver",
+          "value": "oracle.jdbc.OracleDriver"
+        },
+        {
+          "key": "url",
+          "value": "jdbc:oracle:thin:@ora-fin:1521/FINPDB"
+        },
+        {
+          "key": "user",
+          "value": "pos_etl"
+        },
+        {
+          "key": "password",
+          "value": "REDACTED"
+        }
+      ]
+    }
+  ],
+  "srcDFsOptionsMP": [
+    {
+      "ID": "900000001.OPTIONS",
+      "Options": [
+        {
+          "key": "query",
+          "value": "SELECT crm_customer_id, email, segment FROM crm.customers WHERE country = '${market}'"
+        }
+      ]
+    },
+    {
+      "ID": "900000002.OPTIONS",
+      "Options": [
+        {
+          "key": "dbtable",
+          "value": "(SELECT customer_ref, SUM(order_total) AS lifetime_value FROM orders WHERE order_date <= DATE '${as_of_date}' GROUP BY customer_ref) t"
+        }
+      ]
+    }
+  ],
+  "derivedDfPipelineMappingMap": [
+    {
+      "ID": "customer_ltv_df",
+      "Options": [
+        {
+          "key": "col(customers_df.crm_customer_id).alias(crm_customer_id)"
+        },
+        {
+          "key": "col(customers_df.segment).alias(segment)"
+        },
+        {
+          "key": "col(order_totals_df.lifetime_value).alias(lifetime_value)"
+        }
+      ]
+    },
+    {
+      "ID": "customer_ltv_df.joinExpression",
+      "Options": [
+        {
+          "key": "expr(customers_df.crm_customer_id == order_totals_df.customer_ref)"
+        }
+      ]
+    }
+  ],
+  "derivedDfPipelineJoiSrcMap": [
+    {
+      "ID": "customer_ltv_df",
+      "Options": [
+        {
+          "key": "joinType",
+          "value": "left"
+        },
+        {
+          "key": "sourceA",
+          "value": "customers_df"
+        },
+        {
+          "key": "sourceB",
+          "value": "order_totals_df"
+        }
+      ]
+    }
+  ],
+  "sourceDfPipeline": [
+    {
+      "ID": "customers_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "jdbc"
+        },
+        {
+          "key": "connection",
+          "value": 10
+        },
+        {
+          "key": "source",
+          "value": 900000001
+        }
+      ]
+    },
+    {
+      "ID": "order_totals_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "jdbc"
+        },
+        {
+          "key": "connection",
+          "value": 30
+        },
+        {
+          "key": "source",
+          "value": 900000002
+        }
+      ]
+    }
+  ],
+  "derivedDfPipeline": [
+    {
+      "ID": "customer_ltv_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "join"
+        }
+      ]
+    }
+  ],
+  "outputDfPipeline": [
+    {
+      "ID": "customer_ltv_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "jdbc"
+        },
+        {
+          "key": "target",
+          "value": 8101001
+        },
+        {
+          "key": "connection",
+          "value": 30
+        }
+      ]
+    }
+  ],
+  "tgtDFsMP": [
+    {
+      "ID": "8101001.FORMAT",
+      "Options": [
+        {
+          "key": "jdbc"
+        }
+      ]
+    },
+    {
+      "ID": "8101001.TABLE",
+      "Options": [
+        {
+          "key": "CUSTOMER_LTV"
+        }
+      ]
+    }
+  ],
+  "tgtDFsOptionsMP": [
+    {
+      "ID": "8101001.OPTIONS",
+      "Options": [
+        {
+          "key": "mode",
+          "value": "overwrite"
+        },
+        {
+          "key": "truncate",
+          "value": "true"
+        }
+      ]
+    }
+  ]
+}

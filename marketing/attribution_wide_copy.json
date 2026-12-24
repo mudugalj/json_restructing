@@ -1,0 +1,4608 @@
+{
+  "variablesMP": [
+    {
+      "ID": "ATTRIBUTION_WIDE_JOB",
+      "Options": [
+        {
+          "key": "event_date",
+          "value": "2025-12-14"
+        }
+      ]
+    }
+  ],
+  "connectionDetailsMP": [
+    {
+      "ID": 61,
+      "Options": [
+        {
+          "key": "driver",
+          "value": "com.mysql.cj.jdbc.Driver"
+        },
+        {
+          "key": "url",
+          "value": "jdbc:mysql://mysql-ref:3306/refdata"
+        },
+        {
+          "key": "user",
+          "value": "mkt_etl"
+        },
+        {
+          "key": "password",
+          "value": "REDACTED"
+        }
+      ]
+    },
+    {
+      "ID": 62,
+      "Options": [
+        {
+          "key": "driver",
+          "value": "org.postgresql.Driver"
+        },
+        {
+          "key": "url",
+          "value": "jdbc:postgresql://pg-ops:5432/ops"
+        },
+        {
+          "key": "user",
+          "value": "mkt_etl"
+        },
+        {
+          "key": "password",
+          "value": "REDACTED"
+        },
+        {
+          "key": "fetchsize",
+          "value": 10000
+        }
+      ]
+    },
+    {
+      "ID": 63,
+      "Options": [
+        {
+          "key": "driver",
+          "value": "org.apache.hive.jdbc.HiveDriver"
+        },
+        {
+          "key": "url",
+          "value": "jdbc:hive2://hive-gw:10000/default"
+        },
+        {
+          "key": "user",
+          "value": "svc_mkt"
+        }
+      ]
+    },
+    {
+      "ID": 64,
+      "Options": [
+        {
+          "key": "driver",
+          "value": "org.postgresql.Driver"
+        },
+        {
+          "key": "url",
+          "value": "jdbc:postgresql://pg-ops:5432/ops"
+        },
+        {
+          "key": "user",
+          "value": "mkt_writer"
+        }
+      ]
+    }
+  ],
+  "srcDFsOptionsMP": [
+    {
+      "ID": "900000001.OPTIONS",
+      "Options": [
+        {
+          "key": "path",
+          "value": "/data/mkt/search"
+        },
+        {
+          "key": "sourceFilter",
+          "value": "event_date = '${event_date}'"
+        }
+      ]
+    },
+    {
+      "ID": "900000002.OPTIONS",
+      "Options": [
+        {
+          "key": "query",
+          "value": "SELECT event_id, event_ts, user_id, session_id, campaign_id, utm_campaign, utm_source, utm_medium, device, country, spend, impressions, clicks, conversions, revenue, dim_001, dim_002, dim_003, dim_004, dim_005, dim_006, dim_007, dim_008, dim_009, dim_010, dim_011, dim_012, dim_013, dim_014, dim_015, dim_016, dim_017, dim_018, dim_019, dim_020, dim_021, dim_022, dim_023, dim_024, dim_025, dim_026, dim_027, dim_028, dim_029, dim_030, dim_031, dim_032, dim_033, dim_034, dim_035, dim_036, dim_037, dim_038, dim_039, dim_040, dim_041, dim_042, dim_043, dim_044, dim_045, dim_046, dim_047, dim_048, dim_049, dim_050, dim_051, dim_052, dim_053, dim_054, dim_055, dim_056, dim_057, dim_058, dim_059, dim_060, dim_061, dim_062, dim_063, dim_064, dim_065, dim_066, dim_067, dim_068, dim_069, dim_070, dim_071, dim_072, dim_073, dim_074, dim_075, dim_076, dim_077, dim_078, dim_079, dim_080, dim_081, dim_082, dim_083, dim_084, dim_085, dim_086, dim_087, dim_088, dim_089, dim_090, dim_091, dim_092, dim_093, dim_094, dim_095, dim_096, dim_097, dim_098, dim_099, dim_100, dim_101, dim_102, dim_103, dim_104, dim_105 FROM social_events WHERE event_date = '${event_date}'"
+        }
+      ]
+    },
+    {
+      "ID": "900000003.OPTIONS",
+      "Options": [
+        {
+          "key": "query",
+          "value": "SELECT event_id, event_ts, user_id, session_id, campaign_id, utm_campaign, utm_source, utm_medium, device, country, spend, impressions, clicks, conversions, revenue, dim_001, dim_002, dim_003, dim_004, dim_005, dim_006, dim_007, dim_008, dim_009, dim_010, dim_011, dim_012, dim_013, dim_014, dim_015, dim_016, dim_017, dim_018, dim_019, dim_020, dim_021, dim_022, dim_023, dim_024, dim_025, dim_026, dim_027, dim_028, dim_029, dim_030, dim_031, dim_032, dim_033, dim_034, dim_035, dim_036, dim_037, dim_038, dim_039, dim_040, dim_041, dim_042, dim_043, dim_044, dim_045, dim_046, dim_047, dim_048, dim_049, dim_050, dim_051, dim_052, dim_053, dim_054, dim_055, dim_056, dim_057, dim_058, dim_059, dim_060, dim_061, dim_062, dim_063, dim_064, dim_065, dim_066, dim_067, dim_068, dim_069, dim_070, dim_071, dim_072, dim_073, dim_074, dim_075, dim_076, dim_077, dim_078, dim_079, dim_080, dim_081, dim_082, dim_083, dim_084, dim_085, dim_086, dim_087, dim_088, dim_089, dim_090, dim_091, dim_092, dim_093, dim_094, dim_095, dim_096, dim_097, dim_098, dim_099, dim_100, dim_101, dim_102, dim_103, dim_104, dim_105 FROM display_events WHERE event_date = '${event_date}'"
+        }
+      ]
+    },
+    {
+      "ID": "900000004.OPTIONS",
+      "Options": [
+        {
+          "key": "dbtable",
+          "value": "mkt.email_events"
+        }
+      ]
+    },
+    {
+      "ID": "900000005.OPTIONS",
+      "Options": [
+        {
+          "key": "query",
+          "value": "SELECT campaign_id, utm_campaign, campaign_name, channel_owner, budget FROM campaigns"
+        }
+      ]
+    }
+  ],
+  "derivedDfPipelineMappingMap": [
+    {
+      "ID": "search_std_df",
+      "Options": [
+        {
+          "key": "col(search_df.event_id).alias(event_id)"
+        },
+        {
+          "key": "col(search_df.event_ts).alias(event_ts)"
+        },
+        {
+          "key": "col(search_df.user_id).alias(user_id)"
+        },
+        {
+          "key": "col(search_df.session_id).alias(session_id)"
+        },
+        {
+          "key": "col(search_df.campaign_id).alias(campaign_id)"
+        },
+        {
+          "key": "col(search_df.utm_campaign).alias(utm_campaign)"
+        },
+        {
+          "key": "col(search_df.utm_source).alias(utm_source)"
+        },
+        {
+          "key": "col(search_df.utm_medium).alias(utm_medium)"
+        },
+        {
+          "key": "col(search_df.device).alias(device)"
+        },
+        {
+          "key": "col(search_df.country).alias(country)"
+        },
+        {
+          "key": "col(search_df.spend).alias(spend)"
+        },
+        {
+          "key": "col(search_df.impressions).alias(impressions)"
+        },
+        {
+          "key": "col(search_df.clicks).alias(clicks)"
+        },
+        {
+          "key": "col(search_df.conversions).alias(conversions)"
+        },
+        {
+          "key": "col(search_df.revenue).alias(revenue)"
+        },
+        {
+          "key": "col(search_df.dim_001).alias(dim_001)"
+        },
+        {
+          "key": "col(search_df.dim_002).alias(dim_002)"
+        },
+        {
+          "key": "col(search_df.dim_003).alias(dim_003)"
+        },
+        {
+          "key": "col(search_df.dim_004).alias(dim_004)"
+        },
+        {
+          "key": "col(search_df.dim_005).alias(dim_005)"
+        },
+        {
+          "key": "col(search_df.dim_006).alias(dim_006)"
+        },
+        {
+          "key": "col(search_df.dim_007).alias(dim_007)"
+        },
+        {
+          "key": "col(search_df.dim_008).alias(dim_008)"
+        },
+        {
+          "key": "col(search_df.dim_009).alias(dim_009)"
+        },
+        {
+          "key": "col(search_df.dim_010).alias(dim_010)"
+        },
+        {
+          "key": "col(search_df.dim_011).alias(dim_011)"
+        },
+        {
+          "key": "col(search_df.dim_012).alias(dim_012)"
+        },
+        {
+          "key": "col(search_df.dim_013).alias(dim_013)"
+        },
+        {
+          "key": "col(search_df.dim_014).alias(dim_014)"
+        },
+        {
+          "key": "col(search_df.dim_015).alias(dim_015)"
+        },
+        {
+          "key": "col(search_df.dim_016).alias(dim_016)"
+        },
+        {
+          "key": "col(search_df.dim_017).alias(dim_017)"
+        },
+        {
+          "key": "col(search_df.dim_018).alias(dim_018)"
+        },
+        {
+          "key": "col(search_df.dim_019).alias(dim_019)"
+        },
+        {
+          "key": "col(search_df.dim_020).alias(dim_020)"
+        },
+        {
+          "key": "col(search_df.dim_021).alias(dim_021)"
+        },
+        {
+          "key": "col(search_df.dim_022).alias(dim_022)"
+        },
+        {
+          "key": "col(search_df.dim_023).alias(dim_023)"
+        },
+        {
+          "key": "col(search_df.dim_024).alias(dim_024)"
+        },
+        {
+          "key": "col(search_df.dim_025).alias(dim_025)"
+        },
+        {
+          "key": "col(search_df.dim_026).alias(dim_026)"
+        },
+        {
+          "key": "col(search_df.dim_027).alias(dim_027)"
+        },
+        {
+          "key": "col(search_df.dim_028).alias(dim_028)"
+        },
+        {
+          "key": "col(search_df.dim_029).alias(dim_029)"
+        },
+        {
+          "key": "col(search_df.dim_030).alias(dim_030)"
+        },
+        {
+          "key": "col(search_df.dim_031).alias(dim_031)"
+        },
+        {
+          "key": "col(search_df.dim_032).alias(dim_032)"
+        },
+        {
+          "key": "col(search_df.dim_033).alias(dim_033)"
+        },
+        {
+          "key": "col(search_df.dim_034).alias(dim_034)"
+        },
+        {
+          "key": "col(search_df.dim_035).alias(dim_035)"
+        },
+        {
+          "key": "col(search_df.dim_036).alias(dim_036)"
+        },
+        {
+          "key": "col(search_df.dim_037).alias(dim_037)"
+        },
+        {
+          "key": "col(search_df.dim_038).alias(dim_038)"
+        },
+        {
+          "key": "col(search_df.dim_039).alias(dim_039)"
+        },
+        {
+          "key": "col(search_df.dim_040).alias(dim_040)"
+        },
+        {
+          "key": "col(search_df.dim_041).alias(dim_041)"
+        },
+        {
+          "key": "col(search_df.dim_042).alias(dim_042)"
+        },
+        {
+          "key": "col(search_df.dim_043).alias(dim_043)"
+        },
+        {
+          "key": "col(search_df.dim_044).alias(dim_044)"
+        },
+        {
+          "key": "col(search_df.dim_045).alias(dim_045)"
+        },
+        {
+          "key": "col(search_df.dim_046).alias(dim_046)"
+        },
+        {
+          "key": "col(search_df.dim_047).alias(dim_047)"
+        },
+        {
+          "key": "col(search_df.dim_048).alias(dim_048)"
+        },
+        {
+          "key": "col(search_df.dim_049).alias(dim_049)"
+        },
+        {
+          "key": "col(search_df.dim_050).alias(dim_050)"
+        },
+        {
+          "key": "col(search_df.dim_051).alias(dim_051)"
+        },
+        {
+          "key": "col(search_df.dim_052).alias(dim_052)"
+        },
+        {
+          "key": "col(search_df.dim_053).alias(dim_053)"
+        },
+        {
+          "key": "col(search_df.dim_054).alias(dim_054)"
+        },
+        {
+          "key": "col(search_df.dim_055).alias(dim_055)"
+        },
+        {
+          "key": "col(search_df.dim_056).alias(dim_056)"
+        },
+        {
+          "key": "col(search_df.dim_057).alias(dim_057)"
+        },
+        {
+          "key": "col(search_df.dim_058).alias(dim_058)"
+        },
+        {
+          "key": "col(search_df.dim_059).alias(dim_059)"
+        },
+        {
+          "key": "col(search_df.dim_060).alias(dim_060)"
+        },
+        {
+          "key": "col(search_df.dim_061).alias(dim_061)"
+        },
+        {
+          "key": "col(search_df.dim_062).alias(dim_062)"
+        },
+        {
+          "key": "col(search_df.dim_063).alias(dim_063)"
+        },
+        {
+          "key": "col(search_df.dim_064).alias(dim_064)"
+        },
+        {
+          "key": "col(search_df.dim_065).alias(dim_065)"
+        },
+        {
+          "key": "col(search_df.dim_066).alias(dim_066)"
+        },
+        {
+          "key": "col(search_df.dim_067).alias(dim_067)"
+        },
+        {
+          "key": "col(search_df.dim_068).alias(dim_068)"
+        },
+        {
+          "key": "col(search_df.dim_069).alias(dim_069)"
+        },
+        {
+          "key": "col(search_df.dim_070).alias(dim_070)"
+        },
+        {
+          "key": "col(search_df.dim_071).alias(dim_071)"
+        },
+        {
+          "key": "col(search_df.dim_072).alias(dim_072)"
+        },
+        {
+          "key": "col(search_df.dim_073).alias(dim_073)"
+        },
+        {
+          "key": "col(search_df.dim_074).alias(dim_074)"
+        },
+        {
+          "key": "col(search_df.dim_075).alias(dim_075)"
+        },
+        {
+          "key": "col(search_df.dim_076).alias(dim_076)"
+        },
+        {
+          "key": "col(search_df.dim_077).alias(dim_077)"
+        },
+        {
+          "key": "col(search_df.dim_078).alias(dim_078)"
+        },
+        {
+          "key": "col(search_df.dim_079).alias(dim_079)"
+        },
+        {
+          "key": "col(search_df.dim_080).alias(dim_080)"
+        },
+        {
+          "key": "col(search_df.dim_081).alias(dim_081)"
+        },
+        {
+          "key": "col(search_df.dim_082).alias(dim_082)"
+        },
+        {
+          "key": "col(search_df.dim_083).alias(dim_083)"
+        },
+        {
+          "key": "col(search_df.dim_084).alias(dim_084)"
+        },
+        {
+          "key": "col(search_df.dim_085).alias(dim_085)"
+        },
+        {
+          "key": "col(search_df.dim_086).alias(dim_086)"
+        },
+        {
+          "key": "col(search_df.dim_087).alias(dim_087)"
+        },
+        {
+          "key": "col(search_df.dim_088).alias(dim_088)"
+        },
+        {
+          "key": "col(search_df.dim_089).alias(dim_089)"
+        },
+        {
+          "key": "col(search_df.dim_090).alias(dim_090)"
+        },
+        {
+          "key": "col(search_df.dim_091).alias(dim_091)"
+        },
+        {
+          "key": "col(search_df.dim_092).alias(dim_092)"
+        },
+        {
+          "key": "col(search_df.dim_093).alias(dim_093)"
+        },
+        {
+          "key": "col(search_df.dim_094).alias(dim_094)"
+        },
+        {
+          "key": "col(search_df.dim_095).alias(dim_095)"
+        },
+        {
+          "key": "col(search_df.dim_096).alias(dim_096)"
+        },
+        {
+          "key": "col(search_df.dim_097).alias(dim_097)"
+        },
+        {
+          "key": "col(search_df.dim_098).alias(dim_098)"
+        },
+        {
+          "key": "col(search_df.dim_099).alias(dim_099)"
+        },
+        {
+          "key": "col(search_df.dim_100).alias(dim_100)"
+        },
+        {
+          "key": "col(search_df.dim_101).alias(dim_101)"
+        },
+        {
+          "key": "col(search_df.dim_102).alias(dim_102)"
+        },
+        {
+          "key": "col(search_df.dim_103).alias(dim_103)"
+        },
+        {
+          "key": "col(search_df.dim_104).alias(dim_104)"
+        },
+        {
+          "key": "col(search_df.dim_105).alias(dim_105)"
+        },
+        {
+          "key": "expr('SEARCH').alias(channel)"
+        }
+      ]
+    },
+    {
+      "ID": "social_std_df",
+      "Options": [
+        {
+          "key": "col(social_df.event_id).alias(event_id)"
+        },
+        {
+          "key": "col(social_df.event_ts).alias(event_ts)"
+        },
+        {
+          "key": "col(social_df.user_id).alias(user_id)"
+        },
+        {
+          "key": "col(social_df.session_id).alias(session_id)"
+        },
+        {
+          "key": "col(social_df.campaign_id).alias(campaign_id)"
+        },
+        {
+          "key": "col(social_df.utm_campaign).alias(utm_campaign)"
+        },
+        {
+          "key": "col(social_df.utm_source).alias(utm_source)"
+        },
+        {
+          "key": "col(social_df.utm_medium).alias(utm_medium)"
+        },
+        {
+          "key": "col(social_df.device).alias(device)"
+        },
+        {
+          "key": "col(social_df.country).alias(country)"
+        },
+        {
+          "key": "col(social_df.spend).alias(spend)"
+        },
+        {
+          "key": "col(social_df.impressions).alias(impressions)"
+        },
+        {
+          "key": "col(social_df.clicks).alias(clicks)"
+        },
+        {
+          "key": "col(social_df.conversions).alias(conversions)"
+        },
+        {
+          "key": "col(social_df.revenue).alias(revenue)"
+        },
+        {
+          "key": "col(social_df.dim_001).alias(dim_001)"
+        },
+        {
+          "key": "col(social_df.dim_002).alias(dim_002)"
+        },
+        {
+          "key": "col(social_df.dim_003).alias(dim_003)"
+        },
+        {
+          "key": "col(social_df.dim_004).alias(dim_004)"
+        },
+        {
+          "key": "col(social_df.dim_005).alias(dim_005)"
+        },
+        {
+          "key": "col(social_df.dim_006).alias(dim_006)"
+        },
+        {
+          "key": "col(social_df.dim_007).alias(dim_007)"
+        },
+        {
+          "key": "col(social_df.dim_008).alias(dim_008)"
+        },
+        {
+          "key": "col(social_df.dim_009).alias(dim_009)"
+        },
+        {
+          "key": "col(social_df.dim_010).alias(dim_010)"
+        },
+        {
+          "key": "col(social_df.dim_011).alias(dim_011)"
+        },
+        {
+          "key": "col(social_df.dim_012).alias(dim_012)"
+        },
+        {
+          "key": "col(social_df.dim_013).alias(dim_013)"
+        },
+        {
+          "key": "col(social_df.dim_014).alias(dim_014)"
+        },
+        {
+          "key": "col(social_df.dim_015).alias(dim_015)"
+        },
+        {
+          "key": "col(social_df.dim_016).alias(dim_016)"
+        },
+        {
+          "key": "col(social_df.dim_017).alias(dim_017)"
+        },
+        {
+          "key": "col(social_df.dim_018).alias(dim_018)"
+        },
+        {
+          "key": "col(social_df.dim_019).alias(dim_019)"
+        },
+        {
+          "key": "col(social_df.dim_020).alias(dim_020)"
+        },
+        {
+          "key": "col(social_df.dim_021).alias(dim_021)"
+        },
+        {
+          "key": "col(social_df.dim_022).alias(dim_022)"
+        },
+        {
+          "key": "col(social_df.dim_023).alias(dim_023)"
+        },
+        {
+          "key": "col(social_df.dim_024).alias(dim_024)"
+        },
+        {
+          "key": "col(social_df.dim_025).alias(dim_025)"
+        },
+        {
+          "key": "col(social_df.dim_026).alias(dim_026)"
+        },
+        {
+          "key": "col(social_df.dim_027).alias(dim_027)"
+        },
+        {
+          "key": "col(social_df.dim_028).alias(dim_028)"
+        },
+        {
+          "key": "col(social_df.dim_029).alias(dim_029)"
+        },
+        {
+          "key": "col(social_df.dim_030).alias(dim_030)"
+        },
+        {
+          "key": "col(social_df.dim_031).alias(dim_031)"
+        },
+        {
+          "key": "col(social_df.dim_032).alias(dim_032)"
+        },
+        {
+          "key": "col(social_df.dim_033).alias(dim_033)"
+        },
+        {
+          "key": "col(social_df.dim_034).alias(dim_034)"
+        },
+        {
+          "key": "col(social_df.dim_035).alias(dim_035)"
+        },
+        {
+          "key": "col(social_df.dim_036).alias(dim_036)"
+        },
+        {
+          "key": "col(social_df.dim_037).alias(dim_037)"
+        },
+        {
+          "key": "col(social_df.dim_038).alias(dim_038)"
+        },
+        {
+          "key": "col(social_df.dim_039).alias(dim_039)"
+        },
+        {
+          "key": "col(social_df.dim_040).alias(dim_040)"
+        },
+        {
+          "key": "col(social_df.dim_041).alias(dim_041)"
+        },
+        {
+          "key": "col(social_df.dim_042).alias(dim_042)"
+        },
+        {
+          "key": "col(social_df.dim_043).alias(dim_043)"
+        },
+        {
+          "key": "col(social_df.dim_044).alias(dim_044)"
+        },
+        {
+          "key": "col(social_df.dim_045).alias(dim_045)"
+        },
+        {
+          "key": "col(social_df.dim_046).alias(dim_046)"
+        },
+        {
+          "key": "col(social_df.dim_047).alias(dim_047)"
+        },
+        {
+          "key": "col(social_df.dim_048).alias(dim_048)"
+        },
+        {
+          "key": "col(social_df.dim_049).alias(dim_049)"
+        },
+        {
+          "key": "col(social_df.dim_050).alias(dim_050)"
+        },
+        {
+          "key": "col(social_df.dim_051).alias(dim_051)"
+        },
+        {
+          "key": "col(social_df.dim_052).alias(dim_052)"
+        },
+        {
+          "key": "col(social_df.dim_053).alias(dim_053)"
+        },
+        {
+          "key": "col(social_df.dim_054).alias(dim_054)"
+        },
+        {
+          "key": "col(social_df.dim_055).alias(dim_055)"
+        },
+        {
+          "key": "col(social_df.dim_056).alias(dim_056)"
+        },
+        {
+          "key": "col(social_df.dim_057).alias(dim_057)"
+        },
+        {
+          "key": "col(social_df.dim_058).alias(dim_058)"
+        },
+        {
+          "key": "col(social_df.dim_059).alias(dim_059)"
+        },
+        {
+          "key": "col(social_df.dim_060).alias(dim_060)"
+        },
+        {
+          "key": "col(social_df.dim_061).alias(dim_061)"
+        },
+        {
+          "key": "col(social_df.dim_062).alias(dim_062)"
+        },
+        {
+          "key": "col(social_df.dim_063).alias(dim_063)"
+        },
+        {
+          "key": "col(social_df.dim_064).alias(dim_064)"
+        },
+        {
+          "key": "col(social_df.dim_065).alias(dim_065)"
+        },
+        {
+          "key": "col(social_df.dim_066).alias(dim_066)"
+        },
+        {
+          "key": "col(social_df.dim_067).alias(dim_067)"
+        },
+        {
+          "key": "col(social_df.dim_068).alias(dim_068)"
+        },
+        {
+          "key": "col(social_df.dim_069).alias(dim_069)"
+        },
+        {
+          "key": "col(social_df.dim_070).alias(dim_070)"
+        },
+        {
+          "key": "col(social_df.dim_071).alias(dim_071)"
+        },
+        {
+          "key": "col(social_df.dim_072).alias(dim_072)"
+        },
+        {
+          "key": "col(social_df.dim_073).alias(dim_073)"
+        },
+        {
+          "key": "col(social_df.dim_074).alias(dim_074)"
+        },
+        {
+          "key": "col(social_df.dim_075).alias(dim_075)"
+        },
+        {
+          "key": "col(social_df.dim_076).alias(dim_076)"
+        },
+        {
+          "key": "col(social_df.dim_077).alias(dim_077)"
+        },
+        {
+          "key": "col(social_df.dim_078).alias(dim_078)"
+        },
+        {
+          "key": "col(social_df.dim_079).alias(dim_079)"
+        },
+        {
+          "key": "col(social_df.dim_080).alias(dim_080)"
+        },
+        {
+          "key": "col(social_df.dim_081).alias(dim_081)"
+        },
+        {
+          "key": "col(social_df.dim_082).alias(dim_082)"
+        },
+        {
+          "key": "col(social_df.dim_083).alias(dim_083)"
+        },
+        {
+          "key": "col(social_df.dim_084).alias(dim_084)"
+        },
+        {
+          "key": "col(social_df.dim_085).alias(dim_085)"
+        },
+        {
+          "key": "col(social_df.dim_086).alias(dim_086)"
+        },
+        {
+          "key": "col(social_df.dim_087).alias(dim_087)"
+        },
+        {
+          "key": "col(social_df.dim_088).alias(dim_088)"
+        },
+        {
+          "key": "col(social_df.dim_089).alias(dim_089)"
+        },
+        {
+          "key": "col(social_df.dim_090).alias(dim_090)"
+        },
+        {
+          "key": "col(social_df.dim_091).alias(dim_091)"
+        },
+        {
+          "key": "col(social_df.dim_092).alias(dim_092)"
+        },
+        {
+          "key": "col(social_df.dim_093).alias(dim_093)"
+        },
+        {
+          "key": "col(social_df.dim_094).alias(dim_094)"
+        },
+        {
+          "key": "col(social_df.dim_095).alias(dim_095)"
+        },
+        {
+          "key": "col(social_df.dim_096).alias(dim_096)"
+        },
+        {
+          "key": "col(social_df.dim_097).alias(dim_097)"
+        },
+        {
+          "key": "col(social_df.dim_098).alias(dim_098)"
+        },
+        {
+          "key": "col(social_df.dim_099).alias(dim_099)"
+        },
+        {
+          "key": "col(social_df.dim_100).alias(dim_100)"
+        },
+        {
+          "key": "col(social_df.dim_101).alias(dim_101)"
+        },
+        {
+          "key": "col(social_df.dim_102).alias(dim_102)"
+        },
+        {
+          "key": "col(social_df.dim_103).alias(dim_103)"
+        },
+        {
+          "key": "col(social_df.dim_104).alias(dim_104)"
+        },
+        {
+          "key": "col(social_df.dim_105).alias(dim_105)"
+        },
+        {
+          "key": "expr('SOCIAL').alias(channel)"
+        }
+      ]
+    },
+    {
+      "ID": "display_std_df",
+      "Options": [
+        {
+          "key": "col(display_df.event_id).alias(event_id)"
+        },
+        {
+          "key": "col(display_df.event_ts).alias(event_ts)"
+        },
+        {
+          "key": "col(display_df.user_id).alias(user_id)"
+        },
+        {
+          "key": "col(display_df.session_id).alias(session_id)"
+        },
+        {
+          "key": "col(display_df.campaign_id).alias(campaign_id)"
+        },
+        {
+          "key": "col(display_df.utm_campaign).alias(utm_campaign)"
+        },
+        {
+          "key": "col(display_df.utm_source).alias(utm_source)"
+        },
+        {
+          "key": "col(display_df.utm_medium).alias(utm_medium)"
+        },
+        {
+          "key": "col(display_df.device).alias(device)"
+        },
+        {
+          "key": "col(display_df.country).alias(country)"
+        },
+        {
+          "key": "col(display_df.spend).alias(spend)"
+        },
+        {
+          "key": "col(display_df.impressions).alias(impressions)"
+        },
+        {
+          "key": "col(display_df.clicks).alias(clicks)"
+        },
+        {
+          "key": "col(display_df.conversions).alias(conversions)"
+        },
+        {
+          "key": "col(display_df.revenue).alias(revenue)"
+        },
+        {
+          "key": "col(display_df.dim_001).alias(dim_001)"
+        },
+        {
+          "key": "col(display_df.dim_002).alias(dim_002)"
+        },
+        {
+          "key": "col(display_df.dim_003).alias(dim_003)"
+        },
+        {
+          "key": "col(display_df.dim_004).alias(dim_004)"
+        },
+        {
+          "key": "col(display_df.dim_005).alias(dim_005)"
+        },
+        {
+          "key": "col(display_df.dim_006).alias(dim_006)"
+        },
+        {
+          "key": "col(display_df.dim_007).alias(dim_007)"
+        },
+        {
+          "key": "col(display_df.dim_008).alias(dim_008)"
+        },
+        {
+          "key": "col(display_df.dim_009).alias(dim_009)"
+        },
+        {
+          "key": "col(display_df.dim_010).alias(dim_010)"
+        },
+        {
+          "key": "col(display_df.dim_011).alias(dim_011)"
+        },
+        {
+          "key": "col(display_df.dim_012).alias(dim_012)"
+        },
+        {
+          "key": "col(display_df.dim_013).alias(dim_013)"
+        },
+        {
+          "key": "col(display_df.dim_014).alias(dim_014)"
+        },
+        {
+          "key": "col(display_df.dim_015).alias(dim_015)"
+        },
+        {
+          "key": "col(display_df.dim_016).alias(dim_016)"
+        },
+        {
+          "key": "col(display_df.dim_017).alias(dim_017)"
+        },
+        {
+          "key": "col(display_df.dim_018).alias(dim_018)"
+        },
+        {
+          "key": "col(display_df.dim_019).alias(dim_019)"
+        },
+        {
+          "key": "col(display_df.dim_020).alias(dim_020)"
+        },
+        {
+          "key": "col(display_df.dim_021).alias(dim_021)"
+        },
+        {
+          "key": "col(display_df.dim_022).alias(dim_022)"
+        },
+        {
+          "key": "col(display_df.dim_023).alias(dim_023)"
+        },
+        {
+          "key": "col(display_df.dim_024).alias(dim_024)"
+        },
+        {
+          "key": "col(display_df.dim_025).alias(dim_025)"
+        },
+        {
+          "key": "col(display_df.dim_026).alias(dim_026)"
+        },
+        {
+          "key": "col(display_df.dim_027).alias(dim_027)"
+        },
+        {
+          "key": "col(display_df.dim_028).alias(dim_028)"
+        },
+        {
+          "key": "col(display_df.dim_029).alias(dim_029)"
+        },
+        {
+          "key": "col(display_df.dim_030).alias(dim_030)"
+        },
+        {
+          "key": "col(display_df.dim_031).alias(dim_031)"
+        },
+        {
+          "key": "col(display_df.dim_032).alias(dim_032)"
+        },
+        {
+          "key": "col(display_df.dim_033).alias(dim_033)"
+        },
+        {
+          "key": "col(display_df.dim_034).alias(dim_034)"
+        },
+        {
+          "key": "col(display_df.dim_035).alias(dim_035)"
+        },
+        {
+          "key": "col(display_df.dim_036).alias(dim_036)"
+        },
+        {
+          "key": "col(display_df.dim_037).alias(dim_037)"
+        },
+        {
+          "key": "col(display_df.dim_038).alias(dim_038)"
+        },
+        {
+          "key": "col(display_df.dim_039).alias(dim_039)"
+        },
+        {
+          "key": "col(display_df.dim_040).alias(dim_040)"
+        },
+        {
+          "key": "col(display_df.dim_041).alias(dim_041)"
+        },
+        {
+          "key": "col(display_df.dim_042).alias(dim_042)"
+        },
+        {
+          "key": "col(display_df.dim_043).alias(dim_043)"
+        },
+        {
+          "key": "col(display_df.dim_044).alias(dim_044)"
+        },
+        {
+          "key": "col(display_df.dim_045).alias(dim_045)"
+        },
+        {
+          "key": "col(display_df.dim_046).alias(dim_046)"
+        },
+        {
+          "key": "col(display_df.dim_047).alias(dim_047)"
+        },
+        {
+          "key": "col(display_df.dim_048).alias(dim_048)"
+        },
+        {
+          "key": "col(display_df.dim_049).alias(dim_049)"
+        },
+        {
+          "key": "col(display_df.dim_050).alias(dim_050)"
+        },
+        {
+          "key": "col(display_df.dim_051).alias(dim_051)"
+        },
+        {
+          "key": "col(display_df.dim_052).alias(dim_052)"
+        },
+        {
+          "key": "col(display_df.dim_053).alias(dim_053)"
+        },
+        {
+          "key": "col(display_df.dim_054).alias(dim_054)"
+        },
+        {
+          "key": "col(display_df.dim_055).alias(dim_055)"
+        },
+        {
+          "key": "col(display_df.dim_056).alias(dim_056)"
+        },
+        {
+          "key": "col(display_df.dim_057).alias(dim_057)"
+        },
+        {
+          "key": "col(display_df.dim_058).alias(dim_058)"
+        },
+        {
+          "key": "col(display_df.dim_059).alias(dim_059)"
+        },
+        {
+          "key": "col(display_df.dim_060).alias(dim_060)"
+        },
+        {
+          "key": "col(display_df.dim_061).alias(dim_061)"
+        },
+        {
+          "key": "col(display_df.dim_062).alias(dim_062)"
+        },
+        {
+          "key": "col(display_df.dim_063).alias(dim_063)"
+        },
+        {
+          "key": "col(display_df.dim_064).alias(dim_064)"
+        },
+        {
+          "key": "col(display_df.dim_065).alias(dim_065)"
+        },
+        {
+          "key": "col(display_df.dim_066).alias(dim_066)"
+        },
+        {
+          "key": "col(display_df.dim_067).alias(dim_067)"
+        },
+        {
+          "key": "col(display_df.dim_068).alias(dim_068)"
+        },
+        {
+          "key": "col(display_df.dim_069).alias(dim_069)"
+        },
+        {
+          "key": "col(display_df.dim_070).alias(dim_070)"
+        },
+        {
+          "key": "col(display_df.dim_071).alias(dim_071)"
+        },
+        {
+          "key": "col(display_df.dim_072).alias(dim_072)"
+        },
+        {
+          "key": "col(display_df.dim_073).alias(dim_073)"
+        },
+        {
+          "key": "col(display_df.dim_074).alias(dim_074)"
+        },
+        {
+          "key": "col(display_df.dim_075).alias(dim_075)"
+        },
+        {
+          "key": "col(display_df.dim_076).alias(dim_076)"
+        },
+        {
+          "key": "col(display_df.dim_077).alias(dim_077)"
+        },
+        {
+          "key": "col(display_df.dim_078).alias(dim_078)"
+        },
+        {
+          "key": "col(display_df.dim_079).alias(dim_079)"
+        },
+        {
+          "key": "col(display_df.dim_080).alias(dim_080)"
+        },
+        {
+          "key": "col(display_df.dim_081).alias(dim_081)"
+        },
+        {
+          "key": "col(display_df.dim_082).alias(dim_082)"
+        },
+        {
+          "key": "col(display_df.dim_083).alias(dim_083)"
+        },
+        {
+          "key": "col(display_df.dim_084).alias(dim_084)"
+        },
+        {
+          "key": "col(display_df.dim_085).alias(dim_085)"
+        },
+        {
+          "key": "col(display_df.dim_086).alias(dim_086)"
+        },
+        {
+          "key": "col(display_df.dim_087).alias(dim_087)"
+        },
+        {
+          "key": "col(display_df.dim_088).alias(dim_088)"
+        },
+        {
+          "key": "col(display_df.dim_089).alias(dim_089)"
+        },
+        {
+          "key": "col(display_df.dim_090).alias(dim_090)"
+        },
+        {
+          "key": "col(display_df.dim_091).alias(dim_091)"
+        },
+        {
+          "key": "col(display_df.dim_092).alias(dim_092)"
+        },
+        {
+          "key": "col(display_df.dim_093).alias(dim_093)"
+        },
+        {
+          "key": "col(display_df.dim_094).alias(dim_094)"
+        },
+        {
+          "key": "col(display_df.dim_095).alias(dim_095)"
+        },
+        {
+          "key": "col(display_df.dim_096).alias(dim_096)"
+        },
+        {
+          "key": "col(display_df.dim_097).alias(dim_097)"
+        },
+        {
+          "key": "col(display_df.dim_098).alias(dim_098)"
+        },
+        {
+          "key": "col(display_df.dim_099).alias(dim_099)"
+        },
+        {
+          "key": "col(display_df.dim_100).alias(dim_100)"
+        },
+        {
+          "key": "col(display_df.dim_101).alias(dim_101)"
+        },
+        {
+          "key": "col(display_df.dim_102).alias(dim_102)"
+        },
+        {
+          "key": "col(display_df.dim_103).alias(dim_103)"
+        },
+        {
+          "key": "col(display_df.dim_104).alias(dim_104)"
+        },
+        {
+          "key": "col(display_df.dim_105).alias(dim_105)"
+        },
+        {
+          "key": "expr('DISPLAY').alias(channel)"
+        }
+      ]
+    },
+    {
+      "ID": "email_std_df",
+      "Options": [
+        {
+          "key": "col(email_df.event_id).alias(event_id)"
+        },
+        {
+          "key": "col(email_df.event_ts).alias(event_ts)"
+        },
+        {
+          "key": "col(email_df.user_id).alias(user_id)"
+        },
+        {
+          "key": "col(email_df.session_id).alias(session_id)"
+        },
+        {
+          "key": "col(email_df.campaign_id).alias(campaign_id)"
+        },
+        {
+          "key": "col(email_df.utm_campaign).alias(utm_campaign)"
+        },
+        {
+          "key": "col(email_df.utm_source).alias(utm_source)"
+        },
+        {
+          "key": "col(email_df.utm_medium).alias(utm_medium)"
+        },
+        {
+          "key": "col(email_df.device).alias(device)"
+        },
+        {
+          "key": "col(email_df.country).alias(country)"
+        },
+        {
+          "key": "col(email_df.spend).alias(spend)"
+        },
+        {
+          "key": "col(email_df.impressions).alias(impressions)"
+        },
+        {
+          "key": "col(email_df.clicks).alias(clicks)"
+        },
+        {
+          "key": "col(email_df.conversions).alias(conversions)"
+        },
+        {
+          "key": "col(email_df.revenue).alias(revenue)"
+        },
+        {
+          "key": "col(email_df.dim_001).alias(dim_001)"
+        },
+        {
+          "key": "col(email_df.dim_002).alias(dim_002)"
+        },
+        {
+          "key": "col(email_df.dim_003).alias(dim_003)"
+        },
+        {
+          "key": "col(email_df.dim_004).alias(dim_004)"
+        },
+        {
+          "key": "col(email_df.dim_005).alias(dim_005)"
+        },
+        {
+          "key": "col(email_df.dim_006).alias(dim_006)"
+        },
+        {
+          "key": "col(email_df.dim_007).alias(dim_007)"
+        },
+        {
+          "key": "col(email_df.dim_008).alias(dim_008)"
+        },
+        {
+          "key": "col(email_df.dim_009).alias(dim_009)"
+        },
+        {
+          "key": "col(email_df.dim_010).alias(dim_010)"
+        },
+        {
+          "key": "col(email_df.dim_011).alias(dim_011)"
+        },
+        {
+          "key": "col(email_df.dim_012).alias(dim_012)"
+        },
+        {
+          "key": "col(email_df.dim_013).alias(dim_013)"
+        },
+        {
+          "key": "col(email_df.dim_014).alias(dim_014)"
+        },
+        {
+          "key": "col(email_df.dim_015).alias(dim_015)"
+        },
+        {
+          "key": "col(email_df.dim_016).alias(dim_016)"
+        },
+        {
+          "key": "col(email_df.dim_017).alias(dim_017)"
+        },
+        {
+          "key": "col(email_df.dim_018).alias(dim_018)"
+        },
+        {
+          "key": "col(email_df.dim_019).alias(dim_019)"
+        },
+        {
+          "key": "col(email_df.dim_020).alias(dim_020)"
+        },
+        {
+          "key": "col(email_df.dim_021).alias(dim_021)"
+        },
+        {
+          "key": "col(email_df.dim_022).alias(dim_022)"
+        },
+        {
+          "key": "col(email_df.dim_023).alias(dim_023)"
+        },
+        {
+          "key": "col(email_df.dim_024).alias(dim_024)"
+        },
+        {
+          "key": "col(email_df.dim_025).alias(dim_025)"
+        },
+        {
+          "key": "col(email_df.dim_026).alias(dim_026)"
+        },
+        {
+          "key": "col(email_df.dim_027).alias(dim_027)"
+        },
+        {
+          "key": "col(email_df.dim_028).alias(dim_028)"
+        },
+        {
+          "key": "col(email_df.dim_029).alias(dim_029)"
+        },
+        {
+          "key": "col(email_df.dim_030).alias(dim_030)"
+        },
+        {
+          "key": "col(email_df.dim_031).alias(dim_031)"
+        },
+        {
+          "key": "col(email_df.dim_032).alias(dim_032)"
+        },
+        {
+          "key": "col(email_df.dim_033).alias(dim_033)"
+        },
+        {
+          "key": "col(email_df.dim_034).alias(dim_034)"
+        },
+        {
+          "key": "col(email_df.dim_035).alias(dim_035)"
+        },
+        {
+          "key": "col(email_df.dim_036).alias(dim_036)"
+        },
+        {
+          "key": "col(email_df.dim_037).alias(dim_037)"
+        },
+        {
+          "key": "col(email_df.dim_038).alias(dim_038)"
+        },
+        {
+          "key": "col(email_df.dim_039).alias(dim_039)"
+        },
+        {
+          "key": "col(email_df.dim_040).alias(dim_040)"
+        },
+        {
+          "key": "col(email_df.dim_041).alias(dim_041)"
+        },
+        {
+          "key": "col(email_df.dim_042).alias(dim_042)"
+        },
+        {
+          "key": "col(email_df.dim_043).alias(dim_043)"
+        },
+        {
+          "key": "col(email_df.dim_044).alias(dim_044)"
+        },
+        {
+          "key": "col(email_df.dim_045).alias(dim_045)"
+        },
+        {
+          "key": "col(email_df.dim_046).alias(dim_046)"
+        },
+        {
+          "key": "col(email_df.dim_047).alias(dim_047)"
+        },
+        {
+          "key": "col(email_df.dim_048).alias(dim_048)"
+        },
+        {
+          "key": "col(email_df.dim_049).alias(dim_049)"
+        },
+        {
+          "key": "col(email_df.dim_050).alias(dim_050)"
+        },
+        {
+          "key": "col(email_df.dim_051).alias(dim_051)"
+        },
+        {
+          "key": "col(email_df.dim_052).alias(dim_052)"
+        },
+        {
+          "key": "col(email_df.dim_053).alias(dim_053)"
+        },
+        {
+          "key": "col(email_df.dim_054).alias(dim_054)"
+        },
+        {
+          "key": "col(email_df.dim_055).alias(dim_055)"
+        },
+        {
+          "key": "col(email_df.dim_056).alias(dim_056)"
+        },
+        {
+          "key": "col(email_df.dim_057).alias(dim_057)"
+        },
+        {
+          "key": "col(email_df.dim_058).alias(dim_058)"
+        },
+        {
+          "key": "col(email_df.dim_059).alias(dim_059)"
+        },
+        {
+          "key": "col(email_df.dim_060).alias(dim_060)"
+        },
+        {
+          "key": "col(email_df.dim_061).alias(dim_061)"
+        },
+        {
+          "key": "col(email_df.dim_062).alias(dim_062)"
+        },
+        {
+          "key": "col(email_df.dim_063).alias(dim_063)"
+        },
+        {
+          "key": "col(email_df.dim_064).alias(dim_064)"
+        },
+        {
+          "key": "col(email_df.dim_065).alias(dim_065)"
+        },
+        {
+          "key": "col(email_df.dim_066).alias(dim_066)"
+        },
+        {
+          "key": "col(email_df.dim_067).alias(dim_067)"
+        },
+        {
+          "key": "col(email_df.dim_068).alias(dim_068)"
+        },
+        {
+          "key": "col(email_df.dim_069).alias(dim_069)"
+        },
+        {
+          "key": "col(email_df.dim_070).alias(dim_070)"
+        },
+        {
+          "key": "col(email_df.dim_071).alias(dim_071)"
+        },
+        {
+          "key": "col(email_df.dim_072).alias(dim_072)"
+        },
+        {
+          "key": "col(email_df.dim_073).alias(dim_073)"
+        },
+        {
+          "key": "col(email_df.dim_074).alias(dim_074)"
+        },
+        {
+          "key": "col(email_df.dim_075).alias(dim_075)"
+        },
+        {
+          "key": "col(email_df.dim_076).alias(dim_076)"
+        },
+        {
+          "key": "col(email_df.dim_077).alias(dim_077)"
+        },
+        {
+          "key": "col(email_df.dim_078).alias(dim_078)"
+        },
+        {
+          "key": "col(email_df.dim_079).alias(dim_079)"
+        },
+        {
+          "key": "col(email_df.dim_080).alias(dim_080)"
+        },
+        {
+          "key": "col(email_df.dim_081).alias(dim_081)"
+        },
+        {
+          "key": "col(email_df.dim_082).alias(dim_082)"
+        },
+        {
+          "key": "col(email_df.dim_083).alias(dim_083)"
+        },
+        {
+          "key": "col(email_df.dim_084).alias(dim_084)"
+        },
+        {
+          "key": "col(email_df.dim_085).alias(dim_085)"
+        },
+        {
+          "key": "col(email_df.dim_086).alias(dim_086)"
+        },
+        {
+          "key": "col(email_df.dim_087).alias(dim_087)"
+        },
+        {
+          "key": "col(email_df.dim_088).alias(dim_088)"
+        },
+        {
+          "key": "col(email_df.dim_089).alias(dim_089)"
+        },
+        {
+          "key": "col(email_df.dim_090).alias(dim_090)"
+        },
+        {
+          "key": "col(email_df.dim_091).alias(dim_091)"
+        },
+        {
+          "key": "col(email_df.dim_092).alias(dim_092)"
+        },
+        {
+          "key": "col(email_df.dim_093).alias(dim_093)"
+        },
+        {
+          "key": "col(email_df.dim_094).alias(dim_094)"
+        },
+        {
+          "key": "col(email_df.dim_095).alias(dim_095)"
+        },
+        {
+          "key": "col(email_df.dim_096).alias(dim_096)"
+        },
+        {
+          "key": "col(email_df.dim_097).alias(dim_097)"
+        },
+        {
+          "key": "col(email_df.dim_098).alias(dim_098)"
+        },
+        {
+          "key": "col(email_df.dim_099).alias(dim_099)"
+        },
+        {
+          "key": "col(email_df.dim_100).alias(dim_100)"
+        },
+        {
+          "key": "col(email_df.dim_101).alias(dim_101)"
+        },
+        {
+          "key": "col(email_df.dim_102).alias(dim_102)"
+        },
+        {
+          "key": "col(email_df.dim_103).alias(dim_103)"
+        },
+        {
+          "key": "col(email_df.dim_104).alias(dim_104)"
+        },
+        {
+          "key": "col(email_df.dim_105).alias(dim_105)"
+        },
+        {
+          "key": "expr('EMAIL').alias(channel)"
+        }
+      ]
+    },
+    {
+      "ID": "paid_df.sourceA",
+      "Options": [
+        {
+          "key": "col(search_std_df.event_id).alias(event_id)"
+        },
+        {
+          "key": "col(search_std_df.event_ts).alias(event_ts)"
+        },
+        {
+          "key": "col(search_std_df.user_id).alias(user_id)"
+        },
+        {
+          "key": "col(search_std_df.session_id).alias(session_id)"
+        },
+        {
+          "key": "col(search_std_df.campaign_id).alias(campaign_id)"
+        },
+        {
+          "key": "col(search_std_df.utm_campaign).alias(utm_campaign)"
+        },
+        {
+          "key": "col(search_std_df.utm_source).alias(utm_source)"
+        },
+        {
+          "key": "col(search_std_df.utm_medium).alias(utm_medium)"
+        },
+        {
+          "key": "col(search_std_df.device).alias(device)"
+        },
+        {
+          "key": "col(search_std_df.country).alias(country)"
+        },
+        {
+          "key": "col(search_std_df.spend).alias(spend)"
+        },
+        {
+          "key": "col(search_std_df.impressions).alias(impressions)"
+        },
+        {
+          "key": "col(search_std_df.clicks).alias(clicks)"
+        },
+        {
+          "key": "col(search_std_df.conversions).alias(conversions)"
+        },
+        {
+          "key": "col(search_std_df.revenue).alias(revenue)"
+        },
+        {
+          "key": "col(search_std_df.dim_001).alias(dim_001)"
+        },
+        {
+          "key": "col(search_std_df.dim_002).alias(dim_002)"
+        },
+        {
+          "key": "col(search_std_df.dim_003).alias(dim_003)"
+        },
+        {
+          "key": "col(search_std_df.dim_004).alias(dim_004)"
+        },
+        {
+          "key": "col(search_std_df.dim_005).alias(dim_005)"
+        },
+        {
+          "key": "col(search_std_df.dim_006).alias(dim_006)"
+        },
+        {
+          "key": "col(search_std_df.dim_007).alias(dim_007)"
+        },
+        {
+          "key": "col(search_std_df.dim_008).alias(dim_008)"
+        },
+        {
+          "key": "col(search_std_df.dim_009).alias(dim_009)"
+        },
+        {
+          "key": "col(search_std_df.dim_010).alias(dim_010)"
+        },
+        {
+          "key": "col(search_std_df.dim_011).alias(dim_011)"
+        },
+        {
+          "key": "col(search_std_df.dim_012).alias(dim_012)"
+        },
+        {
+          "key": "col(search_std_df.dim_013).alias(dim_013)"
+        },
+        {
+          "key": "col(search_std_df.dim_014).alias(dim_014)"
+        },
+        {
+          "key": "col(search_std_df.dim_015).alias(dim_015)"
+        },
+        {
+          "key": "col(search_std_df.dim_016).alias(dim_016)"
+        },
+        {
+          "key": "col(search_std_df.dim_017).alias(dim_017)"
+        },
+        {
+          "key": "col(search_std_df.dim_018).alias(dim_018)"
+        },
+        {
+          "key": "col(search_std_df.dim_019).alias(dim_019)"
+        },
+        {
+          "key": "col(search_std_df.dim_020).alias(dim_020)"
+        },
+        {
+          "key": "col(search_std_df.dim_021).alias(dim_021)"
+        },
+        {
+          "key": "col(search_std_df.dim_022).alias(dim_022)"
+        },
+        {
+          "key": "col(search_std_df.dim_023).alias(dim_023)"
+        },
+        {
+          "key": "col(search_std_df.dim_024).alias(dim_024)"
+        },
+        {
+          "key": "col(search_std_df.dim_025).alias(dim_025)"
+        },
+        {
+          "key": "col(search_std_df.dim_026).alias(dim_026)"
+        },
+        {
+          "key": "col(search_std_df.dim_027).alias(dim_027)"
+        },
+        {
+          "key": "col(search_std_df.dim_028).alias(dim_028)"
+        },
+        {
+          "key": "col(search_std_df.dim_029).alias(dim_029)"
+        },
+        {
+          "key": "col(search_std_df.dim_030).alias(dim_030)"
+        },
+        {
+          "key": "col(search_std_df.dim_031).alias(dim_031)"
+        },
+        {
+          "key": "col(search_std_df.dim_032).alias(dim_032)"
+        },
+        {
+          "key": "col(search_std_df.dim_033).alias(dim_033)"
+        },
+        {
+          "key": "col(search_std_df.dim_034).alias(dim_034)"
+        },
+        {
+          "key": "col(search_std_df.dim_035).alias(dim_035)"
+        },
+        {
+          "key": "col(search_std_df.dim_036).alias(dim_036)"
+        },
+        {
+          "key": "col(search_std_df.dim_037).alias(dim_037)"
+        },
+        {
+          "key": "col(search_std_df.dim_038).alias(dim_038)"
+        },
+        {
+          "key": "col(search_std_df.dim_039).alias(dim_039)"
+        },
+        {
+          "key": "col(search_std_df.dim_040).alias(dim_040)"
+        },
+        {
+          "key": "col(search_std_df.dim_041).alias(dim_041)"
+        },
+        {
+          "key": "col(search_std_df.dim_042).alias(dim_042)"
+        },
+        {
+          "key": "col(search_std_df.dim_043).alias(dim_043)"
+        },
+        {
+          "key": "col(search_std_df.dim_044).alias(dim_044)"
+        },
+        {
+          "key": "col(search_std_df.dim_045).alias(dim_045)"
+        },
+        {
+          "key": "col(search_std_df.dim_046).alias(dim_046)"
+        },
+        {
+          "key": "col(search_std_df.dim_047).alias(dim_047)"
+        },
+        {
+          "key": "col(search_std_df.dim_048).alias(dim_048)"
+        },
+        {
+          "key": "col(search_std_df.dim_049).alias(dim_049)"
+        },
+        {
+          "key": "col(search_std_df.dim_050).alias(dim_050)"
+        },
+        {
+          "key": "col(search_std_df.dim_051).alias(dim_051)"
+        },
+        {
+          "key": "col(search_std_df.dim_052).alias(dim_052)"
+        },
+        {
+          "key": "col(search_std_df.dim_053).alias(dim_053)"
+        },
+        {
+          "key": "col(search_std_df.dim_054).alias(dim_054)"
+        },
+        {
+          "key": "col(search_std_df.dim_055).alias(dim_055)"
+        },
+        {
+          "key": "col(search_std_df.dim_056).alias(dim_056)"
+        },
+        {
+          "key": "col(search_std_df.dim_057).alias(dim_057)"
+        },
+        {
+          "key": "col(search_std_df.dim_058).alias(dim_058)"
+        },
+        {
+          "key": "col(search_std_df.dim_059).alias(dim_059)"
+        },
+        {
+          "key": "col(search_std_df.dim_060).alias(dim_060)"
+        },
+        {
+          "key": "col(search_std_df.dim_061).alias(dim_061)"
+        },
+        {
+          "key": "col(search_std_df.dim_062).alias(dim_062)"
+        },
+        {
+          "key": "col(search_std_df.dim_063).alias(dim_063)"
+        },
+        {
+          "key": "col(search_std_df.dim_064).alias(dim_064)"
+        },
+        {
+          "key": "col(search_std_df.dim_065).alias(dim_065)"
+        },
+        {
+          "key": "col(search_std_df.dim_066).alias(dim_066)"
+        },
+        {
+          "key": "col(search_std_df.dim_067).alias(dim_067)"
+        },
+        {
+          "key": "col(search_std_df.dim_068).alias(dim_068)"
+        },
+        {
+          "key": "col(search_std_df.dim_069).alias(dim_069)"
+        },
+        {
+          "key": "col(search_std_df.dim_070).alias(dim_070)"
+        },
+        {
+          "key": "col(search_std_df.dim_071).alias(dim_071)"
+        },
+        {
+          "key": "col(search_std_df.dim_072).alias(dim_072)"
+        },
+        {
+          "key": "col(search_std_df.dim_073).alias(dim_073)"
+        },
+        {
+          "key": "col(search_std_df.dim_074).alias(dim_074)"
+        },
+        {
+          "key": "col(search_std_df.dim_075).alias(dim_075)"
+        },
+        {
+          "key": "col(search_std_df.dim_076).alias(dim_076)"
+        },
+        {
+          "key": "col(search_std_df.dim_077).alias(dim_077)"
+        },
+        {
+          "key": "col(search_std_df.dim_078).alias(dim_078)"
+        },
+        {
+          "key": "col(search_std_df.dim_079).alias(dim_079)"
+        },
+        {
+          "key": "col(search_std_df.dim_080).alias(dim_080)"
+        },
+        {
+          "key": "col(search_std_df.dim_081).alias(dim_081)"
+        },
+        {
+          "key": "col(search_std_df.dim_082).alias(dim_082)"
+        },
+        {
+          "key": "col(search_std_df.dim_083).alias(dim_083)"
+        },
+        {
+          "key": "col(search_std_df.dim_084).alias(dim_084)"
+        },
+        {
+          "key": "col(search_std_df.dim_085).alias(dim_085)"
+        },
+        {
+          "key": "col(search_std_df.dim_086).alias(dim_086)"
+        },
+        {
+          "key": "col(search_std_df.dim_087).alias(dim_087)"
+        },
+        {
+          "key": "col(search_std_df.dim_088).alias(dim_088)"
+        },
+        {
+          "key": "col(search_std_df.dim_089).alias(dim_089)"
+        },
+        {
+          "key": "col(search_std_df.dim_090).alias(dim_090)"
+        },
+        {
+          "key": "col(search_std_df.dim_091).alias(dim_091)"
+        },
+        {
+          "key": "col(search_std_df.dim_092).alias(dim_092)"
+        },
+        {
+          "key": "col(search_std_df.dim_093).alias(dim_093)"
+        },
+        {
+          "key": "col(search_std_df.dim_094).alias(dim_094)"
+        },
+        {
+          "key": "col(search_std_df.dim_095).alias(dim_095)"
+        },
+        {
+          "key": "col(search_std_df.dim_096).alias(dim_096)"
+        },
+        {
+          "key": "col(search_std_df.dim_097).alias(dim_097)"
+        },
+        {
+          "key": "col(search_std_df.dim_098).alias(dim_098)"
+        },
+        {
+          "key": "col(search_std_df.dim_099).alias(dim_099)"
+        },
+        {
+          "key": "col(search_std_df.dim_100).alias(dim_100)"
+        },
+        {
+          "key": "col(search_std_df.dim_101).alias(dim_101)"
+        },
+        {
+          "key": "col(search_std_df.dim_102).alias(dim_102)"
+        },
+        {
+          "key": "col(search_std_df.dim_103).alias(dim_103)"
+        },
+        {
+          "key": "col(search_std_df.dim_104).alias(dim_104)"
+        },
+        {
+          "key": "col(search_std_df.dim_105).alias(dim_105)"
+        },
+        {
+          "key": "col(search_std_df.channel).alias(channel)"
+        }
+      ]
+    },
+    {
+      "ID": "paid_df.sourceB",
+      "Options": [
+        {
+          "key": "col(social_std_df.event_id).alias(event_id)"
+        },
+        {
+          "key": "col(social_std_df.event_ts).alias(event_ts)"
+        },
+        {
+          "key": "col(social_std_df.user_id).alias(user_id)"
+        },
+        {
+          "key": "col(social_std_df.session_id).alias(session_id)"
+        },
+        {
+          "key": "col(social_std_df.campaign_id).alias(campaign_id)"
+        },
+        {
+          "key": "col(social_std_df.utm_campaign).alias(utm_campaign)"
+        },
+        {
+          "key": "col(social_std_df.utm_source).alias(utm_source)"
+        },
+        {
+          "key": "col(social_std_df.utm_medium).alias(utm_medium)"
+        },
+        {
+          "key": "col(social_std_df.device).alias(device)"
+        },
+        {
+          "key": "col(social_std_df.country).alias(country)"
+        },
+        {
+          "key": "col(social_std_df.spend).alias(spend)"
+        },
+        {
+          "key": "col(social_std_df.impressions).alias(impressions)"
+        },
+        {
+          "key": "col(social_std_df.clicks).alias(clicks)"
+        },
+        {
+          "key": "col(social_std_df.conversions).alias(conversions)"
+        },
+        {
+          "key": "col(social_std_df.revenue).alias(revenue)"
+        },
+        {
+          "key": "col(social_std_df.dim_001).alias(dim_001)"
+        },
+        {
+          "key": "col(social_std_df.dim_002).alias(dim_002)"
+        },
+        {
+          "key": "col(social_std_df.dim_003).alias(dim_003)"
+        },
+        {
+          "key": "col(social_std_df.dim_004).alias(dim_004)"
+        },
+        {
+          "key": "col(social_std_df.dim_005).alias(dim_005)"
+        },
+        {
+          "key": "col(social_std_df.dim_006).alias(dim_006)"
+        },
+        {
+          "key": "col(social_std_df.dim_007).alias(dim_007)"
+        },
+        {
+          "key": "col(social_std_df.dim_008).alias(dim_008)"
+        },
+        {
+          "key": "col(social_std_df.dim_009).alias(dim_009)"
+        },
+        {
+          "key": "col(social_std_df.dim_010).alias(dim_010)"
+        },
+        {
+          "key": "col(social_std_df.dim_011).alias(dim_011)"
+        },
+        {
+          "key": "col(social_std_df.dim_012).alias(dim_012)"
+        },
+        {
+          "key": "col(social_std_df.dim_013).alias(dim_013)"
+        },
+        {
+          "key": "col(social_std_df.dim_014).alias(dim_014)"
+        },
+        {
+          "key": "col(social_std_df.dim_015).alias(dim_015)"
+        },
+        {
+          "key": "col(social_std_df.dim_016).alias(dim_016)"
+        },
+        {
+          "key": "col(social_std_df.dim_017).alias(dim_017)"
+        },
+        {
+          "key": "col(social_std_df.dim_018).alias(dim_018)"
+        },
+        {
+          "key": "col(social_std_df.dim_019).alias(dim_019)"
+        },
+        {
+          "key": "col(social_std_df.dim_020).alias(dim_020)"
+        },
+        {
+          "key": "col(social_std_df.dim_021).alias(dim_021)"
+        },
+        {
+          "key": "col(social_std_df.dim_022).alias(dim_022)"
+        },
+        {
+          "key": "col(social_std_df.dim_023).alias(dim_023)"
+        },
+        {
+          "key": "col(social_std_df.dim_024).alias(dim_024)"
+        },
+        {
+          "key": "col(social_std_df.dim_025).alias(dim_025)"
+        },
+        {
+          "key": "col(social_std_df.dim_026).alias(dim_026)"
+        },
+        {
+          "key": "col(social_std_df.dim_027).alias(dim_027)"
+        },
+        {
+          "key": "col(social_std_df.dim_028).alias(dim_028)"
+        },
+        {
+          "key": "col(social_std_df.dim_029).alias(dim_029)"
+        },
+        {
+          "key": "col(social_std_df.dim_030).alias(dim_030)"
+        },
+        {
+          "key": "col(social_std_df.dim_031).alias(dim_031)"
+        },
+        {
+          "key": "col(social_std_df.dim_032).alias(dim_032)"
+        },
+        {
+          "key": "col(social_std_df.dim_033).alias(dim_033)"
+        },
+        {
+          "key": "col(social_std_df.dim_034).alias(dim_034)"
+        },
+        {
+          "key": "col(social_std_df.dim_035).alias(dim_035)"
+        },
+        {
+          "key": "col(social_std_df.dim_036).alias(dim_036)"
+        },
+        {
+          "key": "col(social_std_df.dim_037).alias(dim_037)"
+        },
+        {
+          "key": "col(social_std_df.dim_038).alias(dim_038)"
+        },
+        {
+          "key": "col(social_std_df.dim_039).alias(dim_039)"
+        },
+        {
+          "key": "col(social_std_df.dim_040).alias(dim_040)"
+        },
+        {
+          "key": "col(social_std_df.dim_041).alias(dim_041)"
+        },
+        {
+          "key": "col(social_std_df.dim_042).alias(dim_042)"
+        },
+        {
+          "key": "col(social_std_df.dim_043).alias(dim_043)"
+        },
+        {
+          "key": "col(social_std_df.dim_044).alias(dim_044)"
+        },
+        {
+          "key": "col(social_std_df.dim_045).alias(dim_045)"
+        },
+        {
+          "key": "col(social_std_df.dim_046).alias(dim_046)"
+        },
+        {
+          "key": "col(social_std_df.dim_047).alias(dim_047)"
+        },
+        {
+          "key": "col(social_std_df.dim_048).alias(dim_048)"
+        },
+        {
+          "key": "col(social_std_df.dim_049).alias(dim_049)"
+        },
+        {
+          "key": "col(social_std_df.dim_050).alias(dim_050)"
+        },
+        {
+          "key": "col(social_std_df.dim_051).alias(dim_051)"
+        },
+        {
+          "key": "col(social_std_df.dim_052).alias(dim_052)"
+        },
+        {
+          "key": "col(social_std_df.dim_053).alias(dim_053)"
+        },
+        {
+          "key": "col(social_std_df.dim_054).alias(dim_054)"
+        },
+        {
+          "key": "col(social_std_df.dim_055).alias(dim_055)"
+        },
+        {
+          "key": "col(social_std_df.dim_056).alias(dim_056)"
+        },
+        {
+          "key": "col(social_std_df.dim_057).alias(dim_057)"
+        },
+        {
+          "key": "col(social_std_df.dim_058).alias(dim_058)"
+        },
+        {
+          "key": "col(social_std_df.dim_059).alias(dim_059)"
+        },
+        {
+          "key": "col(social_std_df.dim_060).alias(dim_060)"
+        },
+        {
+          "key": "col(social_std_df.dim_061).alias(dim_061)"
+        },
+        {
+          "key": "col(social_std_df.dim_062).alias(dim_062)"
+        },
+        {
+          "key": "col(social_std_df.dim_063).alias(dim_063)"
+        },
+        {
+          "key": "col(social_std_df.dim_064).alias(dim_064)"
+        },
+        {
+          "key": "col(social_std_df.dim_065).alias(dim_065)"
+        },
+        {
+          "key": "col(social_std_df.dim_066).alias(dim_066)"
+        },
+        {
+          "key": "col(social_std_df.dim_067).alias(dim_067)"
+        },
+        {
+          "key": "col(social_std_df.dim_068).alias(dim_068)"
+        },
+        {
+          "key": "col(social_std_df.dim_069).alias(dim_069)"
+        },
+        {
+          "key": "col(social_std_df.dim_070).alias(dim_070)"
+        },
+        {
+          "key": "col(social_std_df.dim_071).alias(dim_071)"
+        },
+        {
+          "key": "col(social_std_df.dim_072).alias(dim_072)"
+        },
+        {
+          "key": "col(social_std_df.dim_073).alias(dim_073)"
+        },
+        {
+          "key": "col(social_std_df.dim_074).alias(dim_074)"
+        },
+        {
+          "key": "col(social_std_df.dim_075).alias(dim_075)"
+        },
+        {
+          "key": "col(social_std_df.dim_076).alias(dim_076)"
+        },
+        {
+          "key": "col(social_std_df.dim_077).alias(dim_077)"
+        },
+        {
+          "key": "col(social_std_df.dim_078).alias(dim_078)"
+        },
+        {
+          "key": "col(social_std_df.dim_079).alias(dim_079)"
+        },
+        {
+          "key": "col(social_std_df.dim_080).alias(dim_080)"
+        },
+        {
+          "key": "col(social_std_df.dim_081).alias(dim_081)"
+        },
+        {
+          "key": "col(social_std_df.dim_082).alias(dim_082)"
+        },
+        {
+          "key": "col(social_std_df.dim_083).alias(dim_083)"
+        },
+        {
+          "key": "col(social_std_df.dim_084).alias(dim_084)"
+        },
+        {
+          "key": "col(social_std_df.dim_085).alias(dim_085)"
+        },
+        {
+          "key": "col(social_std_df.dim_086).alias(dim_086)"
+        },
+        {
+          "key": "col(social_std_df.dim_087).alias(dim_087)"
+        },
+        {
+          "key": "col(social_std_df.dim_088).alias(dim_088)"
+        },
+        {
+          "key": "col(social_std_df.dim_089).alias(dim_089)"
+        },
+        {
+          "key": "col(social_std_df.dim_090).alias(dim_090)"
+        },
+        {
+          "key": "col(social_std_df.dim_091).alias(dim_091)"
+        },
+        {
+          "key": "col(social_std_df.dim_092).alias(dim_092)"
+        },
+        {
+          "key": "col(social_std_df.dim_093).alias(dim_093)"
+        },
+        {
+          "key": "col(social_std_df.dim_094).alias(dim_094)"
+        },
+        {
+          "key": "col(social_std_df.dim_095).alias(dim_095)"
+        },
+        {
+          "key": "col(social_std_df.dim_096).alias(dim_096)"
+        },
+        {
+          "key": "col(social_std_df.dim_097).alias(dim_097)"
+        },
+        {
+          "key": "col(social_std_df.dim_098).alias(dim_098)"
+        },
+        {
+          "key": "col(social_std_df.dim_099).alias(dim_099)"
+        },
+        {
+          "key": "col(social_std_df.dim_100).alias(dim_100)"
+        },
+        {
+          "key": "col(social_std_df.dim_101).alias(dim_101)"
+        },
+        {
+          "key": "col(social_std_df.dim_102).alias(dim_102)"
+        },
+        {
+          "key": "col(social_std_df.dim_103).alias(dim_103)"
+        },
+        {
+          "key": "col(social_std_df.dim_104).alias(dim_104)"
+        },
+        {
+          "key": "col(social_std_df.dim_105).alias(dim_105)"
+        },
+        {
+          "key": "col(social_std_df.channel).alias(channel)"
+        }
+      ]
+    },
+    {
+      "ID": "owned_df.sourceA",
+      "Options": [
+        {
+          "key": "col(display_std_df.event_id).alias(event_id)"
+        },
+        {
+          "key": "col(display_std_df.event_ts).alias(event_ts)"
+        },
+        {
+          "key": "col(display_std_df.user_id).alias(user_id)"
+        },
+        {
+          "key": "col(display_std_df.session_id).alias(session_id)"
+        },
+        {
+          "key": "col(display_std_df.campaign_id).alias(campaign_id)"
+        },
+        {
+          "key": "col(display_std_df.utm_campaign).alias(utm_campaign)"
+        },
+        {
+          "key": "col(display_std_df.utm_source).alias(utm_source)"
+        },
+        {
+          "key": "col(display_std_df.utm_medium).alias(utm_medium)"
+        },
+        {
+          "key": "col(display_std_df.device).alias(device)"
+        },
+        {
+          "key": "col(display_std_df.country).alias(country)"
+        },
+        {
+          "key": "col(display_std_df.spend).alias(spend)"
+        },
+        {
+          "key": "col(display_std_df.impressions).alias(impressions)"
+        },
+        {
+          "key": "col(display_std_df.clicks).alias(clicks)"
+        },
+        {
+          "key": "col(display_std_df.conversions).alias(conversions)"
+        },
+        {
+          "key": "col(display_std_df.revenue).alias(revenue)"
+        },
+        {
+          "key": "col(display_std_df.dim_001).alias(dim_001)"
+        },
+        {
+          "key": "col(display_std_df.dim_002).alias(dim_002)"
+        },
+        {
+          "key": "col(display_std_df.dim_003).alias(dim_003)"
+        },
+        {
+          "key": "col(display_std_df.dim_004).alias(dim_004)"
+        },
+        {
+          "key": "col(display_std_df.dim_005).alias(dim_005)"
+        },
+        {
+          "key": "col(display_std_df.dim_006).alias(dim_006)"
+        },
+        {
+          "key": "col(display_std_df.dim_007).alias(dim_007)"
+        },
+        {
+          "key": "col(display_std_df.dim_008).alias(dim_008)"
+        },
+        {
+          "key": "col(display_std_df.dim_009).alias(dim_009)"
+        },
+        {
+          "key": "col(display_std_df.dim_010).alias(dim_010)"
+        },
+        {
+          "key": "col(display_std_df.dim_011).alias(dim_011)"
+        },
+        {
+          "key": "col(display_std_df.dim_012).alias(dim_012)"
+        },
+        {
+          "key": "col(display_std_df.dim_013).alias(dim_013)"
+        },
+        {
+          "key": "col(display_std_df.dim_014).alias(dim_014)"
+        },
+        {
+          "key": "col(display_std_df.dim_015).alias(dim_015)"
+        },
+        {
+          "key": "col(display_std_df.dim_016).alias(dim_016)"
+        },
+        {
+          "key": "col(display_std_df.dim_017).alias(dim_017)"
+        },
+        {
+          "key": "col(display_std_df.dim_018).alias(dim_018)"
+        },
+        {
+          "key": "col(display_std_df.dim_019).alias(dim_019)"
+        },
+        {
+          "key": "col(display_std_df.dim_020).alias(dim_020)"
+        },
+        {
+          "key": "col(display_std_df.dim_021).alias(dim_021)"
+        },
+        {
+          "key": "col(display_std_df.dim_022).alias(dim_022)"
+        },
+        {
+          "key": "col(display_std_df.dim_023).alias(dim_023)"
+        },
+        {
+          "key": "col(display_std_df.dim_024).alias(dim_024)"
+        },
+        {
+          "key": "col(display_std_df.dim_025).alias(dim_025)"
+        },
+        {
+          "key": "col(display_std_df.dim_026).alias(dim_026)"
+        },
+        {
+          "key": "col(display_std_df.dim_027).alias(dim_027)"
+        },
+        {
+          "key": "col(display_std_df.dim_028).alias(dim_028)"
+        },
+        {
+          "key": "col(display_std_df.dim_029).alias(dim_029)"
+        },
+        {
+          "key": "col(display_std_df.dim_030).alias(dim_030)"
+        },
+        {
+          "key": "col(display_std_df.dim_031).alias(dim_031)"
+        },
+        {
+          "key": "col(display_std_df.dim_032).alias(dim_032)"
+        },
+        {
+          "key": "col(display_std_df.dim_033).alias(dim_033)"
+        },
+        {
+          "key": "col(display_std_df.dim_034).alias(dim_034)"
+        },
+        {
+          "key": "col(display_std_df.dim_035).alias(dim_035)"
+        },
+        {
+          "key": "col(display_std_df.dim_036).alias(dim_036)"
+        },
+        {
+          "key": "col(display_std_df.dim_037).alias(dim_037)"
+        },
+        {
+          "key": "col(display_std_df.dim_038).alias(dim_038)"
+        },
+        {
+          "key": "col(display_std_df.dim_039).alias(dim_039)"
+        },
+        {
+          "key": "col(display_std_df.dim_040).alias(dim_040)"
+        },
+        {
+          "key": "col(display_std_df.dim_041).alias(dim_041)"
+        },
+        {
+          "key": "col(display_std_df.dim_042).alias(dim_042)"
+        },
+        {
+          "key": "col(display_std_df.dim_043).alias(dim_043)"
+        },
+        {
+          "key": "col(display_std_df.dim_044).alias(dim_044)"
+        },
+        {
+          "key": "col(display_std_df.dim_045).alias(dim_045)"
+        },
+        {
+          "key": "col(display_std_df.dim_046).alias(dim_046)"
+        },
+        {
+          "key": "col(display_std_df.dim_047).alias(dim_047)"
+        },
+        {
+          "key": "col(display_std_df.dim_048).alias(dim_048)"
+        },
+        {
+          "key": "col(display_std_df.dim_049).alias(dim_049)"
+        },
+        {
+          "key": "col(display_std_df.dim_050).alias(dim_050)"
+        },
+        {
+          "key": "col(display_std_df.dim_051).alias(dim_051)"
+        },
+        {
+          "key": "col(display_std_df.dim_052).alias(dim_052)"
+        },
+        {
+          "key": "col(display_std_df.dim_053).alias(dim_053)"
+        },
+        {
+          "key": "col(display_std_df.dim_054).alias(dim_054)"
+        },
+        {
+          "key": "col(display_std_df.dim_055).alias(dim_055)"
+        },
+        {
+          "key": "col(display_std_df.dim_056).alias(dim_056)"
+        },
+        {
+          "key": "col(display_std_df.dim_057).alias(dim_057)"
+        },
+        {
+          "key": "col(display_std_df.dim_058).alias(dim_058)"
+        },
+        {
+          "key": "col(display_std_df.dim_059).alias(dim_059)"
+        },
+        {
+          "key": "col(display_std_df.dim_060).alias(dim_060)"
+        },
+        {
+          "key": "col(display_std_df.dim_061).alias(dim_061)"
+        },
+        {
+          "key": "col(display_std_df.dim_062).alias(dim_062)"
+        },
+        {
+          "key": "col(display_std_df.dim_063).alias(dim_063)"
+        },
+        {
+          "key": "col(display_std_df.dim_064).alias(dim_064)"
+        },
+        {
+          "key": "col(display_std_df.dim_065).alias(dim_065)"
+        },
+        {
+          "key": "col(display_std_df.dim_066).alias(dim_066)"
+        },
+        {
+          "key": "col(display_std_df.dim_067).alias(dim_067)"
+        },
+        {
+          "key": "col(display_std_df.dim_068).alias(dim_068)"
+        },
+        {
+          "key": "col(display_std_df.dim_069).alias(dim_069)"
+        },
+        {
+          "key": "col(display_std_df.dim_070).alias(dim_070)"
+        },
+        {
+          "key": "col(display_std_df.dim_071).alias(dim_071)"
+        },
+        {
+          "key": "col(display_std_df.dim_072).alias(dim_072)"
+        },
+        {
+          "key": "col(display_std_df.dim_073).alias(dim_073)"
+        },
+        {
+          "key": "col(display_std_df.dim_074).alias(dim_074)"
+        },
+        {
+          "key": "col(display_std_df.dim_075).alias(dim_075)"
+        },
+        {
+          "key": "col(display_std_df.dim_076).alias(dim_076)"
+        },
+        {
+          "key": "col(display_std_df.dim_077).alias(dim_077)"
+        },
+        {
+          "key": "col(display_std_df.dim_078).alias(dim_078)"
+        },
+        {
+          "key": "col(display_std_df.dim_079).alias(dim_079)"
+        },
+        {
+          "key": "col(display_std_df.dim_080).alias(dim_080)"
+        },
+        {
+          "key": "col(display_std_df.dim_081).alias(dim_081)"
+        },
+        {
+          "key": "col(display_std_df.dim_082).alias(dim_082)"
+        },
+        {
+          "key": "col(display_std_df.dim_083).alias(dim_083)"
+        },
+        {
+          "key": "col(display_std_df.dim_084).alias(dim_084)"
+        },
+        {
+          "key": "col(display_std_df.dim_085).alias(dim_085)"
+        },
+        {
+          "key": "col(display_std_df.dim_086).alias(dim_086)"
+        },
+        {
+          "key": "col(display_std_df.dim_087).alias(dim_087)"
+        },
+        {
+          "key": "col(display_std_df.dim_088).alias(dim_088)"
+        },
+        {
+          "key": "col(display_std_df.dim_089).alias(dim_089)"
+        },
+        {
+          "key": "col(display_std_df.dim_090).alias(dim_090)"
+        },
+        {
+          "key": "col(display_std_df.dim_091).alias(dim_091)"
+        },
+        {
+          "key": "col(display_std_df.dim_092).alias(dim_092)"
+        },
+        {
+          "key": "col(display_std_df.dim_093).alias(dim_093)"
+        },
+        {
+          "key": "col(display_std_df.dim_094).alias(dim_094)"
+        },
+        {
+          "key": "col(display_std_df.dim_095).alias(dim_095)"
+        },
+        {
+          "key": "col(display_std_df.dim_096).alias(dim_096)"
+        },
+        {
+          "key": "col(display_std_df.dim_097).alias(dim_097)"
+        },
+        {
+          "key": "col(display_std_df.dim_098).alias(dim_098)"
+        },
+        {
+          "key": "col(display_std_df.dim_099).alias(dim_099)"
+        },
+        {
+          "key": "col(display_std_df.dim_100).alias(dim_100)"
+        },
+        {
+          "key": "col(display_std_df.dim_101).alias(dim_101)"
+        },
+        {
+          "key": "col(display_std_df.dim_102).alias(dim_102)"
+        },
+        {
+          "key": "col(display_std_df.dim_103).alias(dim_103)"
+        },
+        {
+          "key": "col(display_std_df.dim_104).alias(dim_104)"
+        },
+        {
+          "key": "col(display_std_df.dim_105).alias(dim_105)"
+        },
+        {
+          "key": "col(display_std_df.channel).alias(channel)"
+        }
+      ]
+    },
+    {
+      "ID": "owned_df.sourceB",
+      "Options": [
+        {
+          "key": "col(email_std_df.event_id).alias(event_id)"
+        },
+        {
+          "key": "col(email_std_df.event_ts).alias(event_ts)"
+        },
+        {
+          "key": "col(email_std_df.user_id).alias(user_id)"
+        },
+        {
+          "key": "col(email_std_df.session_id).alias(session_id)"
+        },
+        {
+          "key": "col(email_std_df.campaign_id).alias(campaign_id)"
+        },
+        {
+          "key": "col(email_std_df.utm_campaign).alias(utm_campaign)"
+        },
+        {
+          "key": "col(email_std_df.utm_source).alias(utm_source)"
+        },
+        {
+          "key": "col(email_std_df.utm_medium).alias(utm_medium)"
+        },
+        {
+          "key": "col(email_std_df.device).alias(device)"
+        },
+        {
+          "key": "col(email_std_df.country).alias(country)"
+        },
+        {
+          "key": "col(email_std_df.spend).alias(spend)"
+        },
+        {
+          "key": "col(email_std_df.impressions).alias(impressions)"
+        },
+        {
+          "key": "col(email_std_df.clicks).alias(clicks)"
+        },
+        {
+          "key": "col(email_std_df.conversions).alias(conversions)"
+        },
+        {
+          "key": "col(email_std_df.revenue).alias(revenue)"
+        },
+        {
+          "key": "col(email_std_df.dim_001).alias(dim_001)"
+        },
+        {
+          "key": "col(email_std_df.dim_002).alias(dim_002)"
+        },
+        {
+          "key": "col(email_std_df.dim_003).alias(dim_003)"
+        },
+        {
+          "key": "col(email_std_df.dim_004).alias(dim_004)"
+        },
+        {
+          "key": "col(email_std_df.dim_005).alias(dim_005)"
+        },
+        {
+          "key": "col(email_std_df.dim_006).alias(dim_006)"
+        },
+        {
+          "key": "col(email_std_df.dim_007).alias(dim_007)"
+        },
+        {
+          "key": "col(email_std_df.dim_008).alias(dim_008)"
+        },
+        {
+          "key": "col(email_std_df.dim_009).alias(dim_009)"
+        },
+        {
+          "key": "col(email_std_df.dim_010).alias(dim_010)"
+        },
+        {
+          "key": "col(email_std_df.dim_011).alias(dim_011)"
+        },
+        {
+          "key": "col(email_std_df.dim_012).alias(dim_012)"
+        },
+        {
+          "key": "col(email_std_df.dim_013).alias(dim_013)"
+        },
+        {
+          "key": "col(email_std_df.dim_014).alias(dim_014)"
+        },
+        {
+          "key": "col(email_std_df.dim_015).alias(dim_015)"
+        },
+        {
+          "key": "col(email_std_df.dim_016).alias(dim_016)"
+        },
+        {
+          "key": "col(email_std_df.dim_017).alias(dim_017)"
+        },
+        {
+          "key": "col(email_std_df.dim_018).alias(dim_018)"
+        },
+        {
+          "key": "col(email_std_df.dim_019).alias(dim_019)"
+        },
+        {
+          "key": "col(email_std_df.dim_020).alias(dim_020)"
+        },
+        {
+          "key": "col(email_std_df.dim_021).alias(dim_021)"
+        },
+        {
+          "key": "col(email_std_df.dim_022).alias(dim_022)"
+        },
+        {
+          "key": "col(email_std_df.dim_023).alias(dim_023)"
+        },
+        {
+          "key": "col(email_std_df.dim_024).alias(dim_024)"
+        },
+        {
+          "key": "col(email_std_df.dim_025).alias(dim_025)"
+        },
+        {
+          "key": "col(email_std_df.dim_026).alias(dim_026)"
+        },
+        {
+          "key": "col(email_std_df.dim_027).alias(dim_027)"
+        },
+        {
+          "key": "col(email_std_df.dim_028).alias(dim_028)"
+        },
+        {
+          "key": "col(email_std_df.dim_029).alias(dim_029)"
+        },
+        {
+          "key": "col(email_std_df.dim_030).alias(dim_030)"
+        },
+        {
+          "key": "col(email_std_df.dim_031).alias(dim_031)"
+        },
+        {
+          "key": "col(email_std_df.dim_032).alias(dim_032)"
+        },
+        {
+          "key": "col(email_std_df.dim_033).alias(dim_033)"
+        },
+        {
+          "key": "col(email_std_df.dim_034).alias(dim_034)"
+        },
+        {
+          "key": "col(email_std_df.dim_035).alias(dim_035)"
+        },
+        {
+          "key": "col(email_std_df.dim_036).alias(dim_036)"
+        },
+        {
+          "key": "col(email_std_df.dim_037).alias(dim_037)"
+        },
+        {
+          "key": "col(email_std_df.dim_038).alias(dim_038)"
+        },
+        {
+          "key": "col(email_std_df.dim_039).alias(dim_039)"
+        },
+        {
+          "key": "col(email_std_df.dim_040).alias(dim_040)"
+        },
+        {
+          "key": "col(email_std_df.dim_041).alias(dim_041)"
+        },
+        {
+          "key": "col(email_std_df.dim_042).alias(dim_042)"
+        },
+        {
+          "key": "col(email_std_df.dim_043).alias(dim_043)"
+        },
+        {
+          "key": "col(email_std_df.dim_044).alias(dim_044)"
+        },
+        {
+          "key": "col(email_std_df.dim_045).alias(dim_045)"
+        },
+        {
+          "key": "col(email_std_df.dim_046).alias(dim_046)"
+        },
+        {
+          "key": "col(email_std_df.dim_047).alias(dim_047)"
+        },
+        {
+          "key": "col(email_std_df.dim_048).alias(dim_048)"
+        },
+        {
+          "key": "col(email_std_df.dim_049).alias(dim_049)"
+        },
+        {
+          "key": "col(email_std_df.dim_050).alias(dim_050)"
+        },
+        {
+          "key": "col(email_std_df.dim_051).alias(dim_051)"
+        },
+        {
+          "key": "col(email_std_df.dim_052).alias(dim_052)"
+        },
+        {
+          "key": "col(email_std_df.dim_053).alias(dim_053)"
+        },
+        {
+          "key": "col(email_std_df.dim_054).alias(dim_054)"
+        },
+        {
+          "key": "col(email_std_df.dim_055).alias(dim_055)"
+        },
+        {
+          "key": "col(email_std_df.dim_056).alias(dim_056)"
+        },
+        {
+          "key": "col(email_std_df.dim_057).alias(dim_057)"
+        },
+        {
+          "key": "col(email_std_df.dim_058).alias(dim_058)"
+        },
+        {
+          "key": "col(email_std_df.dim_059).alias(dim_059)"
+        },
+        {
+          "key": "col(email_std_df.dim_060).alias(dim_060)"
+        },
+        {
+          "key": "col(email_std_df.dim_061).alias(dim_061)"
+        },
+        {
+          "key": "col(email_std_df.dim_062).alias(dim_062)"
+        },
+        {
+          "key": "col(email_std_df.dim_063).alias(dim_063)"
+        },
+        {
+          "key": "col(email_std_df.dim_064).alias(dim_064)"
+        },
+        {
+          "key": "col(email_std_df.dim_065).alias(dim_065)"
+        },
+        {
+          "key": "col(email_std_df.dim_066).alias(dim_066)"
+        },
+        {
+          "key": "col(email_std_df.dim_067).alias(dim_067)"
+        },
+        {
+          "key": "col(email_std_df.dim_068).alias(dim_068)"
+        },
+        {
+          "key": "col(email_std_df.dim_069).alias(dim_069)"
+        },
+        {
+          "key": "col(email_std_df.dim_070).alias(dim_070)"
+        },
+        {
+          "key": "col(email_std_df.dim_071).alias(dim_071)"
+        },
+        {
+          "key": "col(email_std_df.dim_072).alias(dim_072)"
+        },
+        {
+          "key": "col(email_std_df.dim_073).alias(dim_073)"
+        },
+        {
+          "key": "col(email_std_df.dim_074).alias(dim_074)"
+        },
+        {
+          "key": "col(email_std_df.dim_075).alias(dim_075)"
+        },
+        {
+          "key": "col(email_std_df.dim_076).alias(dim_076)"
+        },
+        {
+          "key": "col(email_std_df.dim_077).alias(dim_077)"
+        },
+        {
+          "key": "col(email_std_df.dim_078).alias(dim_078)"
+        },
+        {
+          "key": "col(email_std_df.dim_079).alias(dim_079)"
+        },
+        {
+          "key": "col(email_std_df.dim_080).alias(dim_080)"
+        },
+        {
+          "key": "col(email_std_df.dim_081).alias(dim_081)"
+        },
+        {
+          "key": "col(email_std_df.dim_082).alias(dim_082)"
+        },
+        {
+          "key": "col(email_std_df.dim_083).alias(dim_083)"
+        },
+        {
+          "key": "col(email_std_df.dim_084).alias(dim_084)"
+        },
+        {
+          "key": "col(email_std_df.dim_085).alias(dim_085)"
+        },
+        {
+          "key": "col(email_std_df.dim_086).alias(dim_086)"
+        },
+        {
+          "key": "col(email_std_df.dim_087).alias(dim_087)"
+        },
+        {
+          "key": "col(email_std_df.dim_088).alias(dim_088)"
+        },
+        {
+          "key": "col(email_std_df.dim_089).alias(dim_089)"
+        },
+        {
+          "key": "col(email_std_df.dim_090).alias(dim_090)"
+        },
+        {
+          "key": "col(email_std_df.dim_091).alias(dim_091)"
+        },
+        {
+          "key": "col(email_std_df.dim_092).alias(dim_092)"
+        },
+        {
+          "key": "col(email_std_df.dim_093).alias(dim_093)"
+        },
+        {
+          "key": "col(email_std_df.dim_094).alias(dim_094)"
+        },
+        {
+          "key": "col(email_std_df.dim_095).alias(dim_095)"
+        },
+        {
+          "key": "col(email_std_df.dim_096).alias(dim_096)"
+        },
+        {
+          "key": "col(email_std_df.dim_097).alias(dim_097)"
+        },
+        {
+          "key": "col(email_std_df.dim_098).alias(dim_098)"
+        },
+        {
+          "key": "col(email_std_df.dim_099).alias(dim_099)"
+        },
+        {
+          "key": "col(email_std_df.dim_100).alias(dim_100)"
+        },
+        {
+          "key": "col(email_std_df.dim_101).alias(dim_101)"
+        },
+        {
+          "key": "col(email_std_df.dim_102).alias(dim_102)"
+        },
+        {
+          "key": "col(email_std_df.dim_103).alias(dim_103)"
+        },
+        {
+          "key": "col(email_std_df.dim_104).alias(dim_104)"
+        },
+        {
+          "key": "col(email_std_df.dim_105).alias(dim_105)"
+        },
+        {
+          "key": "col(email_std_df.channel).alias(channel)"
+        }
+      ]
+    },
+    {
+      "ID": "all_events_df.sourceA",
+      "Options": [
+        {
+          "key": "col(paid_df.event_id).alias(event_id)"
+        },
+        {
+          "key": "col(paid_df.event_ts).alias(event_ts)"
+        },
+        {
+          "key": "col(paid_df.user_id).alias(user_id)"
+        },
+        {
+          "key": "col(paid_df.session_id).alias(session_id)"
+        },
+        {
+          "key": "col(paid_df.campaign_id).alias(campaign_id)"
+        },
+        {
+          "key": "col(paid_df.utm_campaign).alias(utm_campaign)"
+        },
+        {
+          "key": "col(paid_df.utm_source).alias(utm_source)"
+        },
+        {
+          "key": "col(paid_df.utm_medium).alias(utm_medium)"
+        },
+        {
+          "key": "col(paid_df.device).alias(device)"
+        },
+        {
+          "key": "col(paid_df.country).alias(country)"
+        },
+        {
+          "key": "col(paid_df.spend).alias(spend)"
+        },
+        {
+          "key": "col(paid_df.impressions).alias(impressions)"
+        },
+        {
+          "key": "col(paid_df.clicks).alias(clicks)"
+        },
+        {
+          "key": "col(paid_df.conversions).alias(conversions)"
+        },
+        {
+          "key": "col(paid_df.revenue).alias(revenue)"
+        },
+        {
+          "key": "col(paid_df.dim_001).alias(dim_001)"
+        },
+        {
+          "key": "col(paid_df.dim_002).alias(dim_002)"
+        },
+        {
+          "key": "col(paid_df.dim_003).alias(dim_003)"
+        },
+        {
+          "key": "col(paid_df.dim_004).alias(dim_004)"
+        },
+        {
+          "key": "col(paid_df.dim_005).alias(dim_005)"
+        },
+        {
+          "key": "col(paid_df.dim_006).alias(dim_006)"
+        },
+        {
+          "key": "col(paid_df.dim_007).alias(dim_007)"
+        },
+        {
+          "key": "col(paid_df.dim_008).alias(dim_008)"
+        },
+        {
+          "key": "col(paid_df.dim_009).alias(dim_009)"
+        },
+        {
+          "key": "col(paid_df.dim_010).alias(dim_010)"
+        },
+        {
+          "key": "col(paid_df.dim_011).alias(dim_011)"
+        },
+        {
+          "key": "col(paid_df.dim_012).alias(dim_012)"
+        },
+        {
+          "key": "col(paid_df.dim_013).alias(dim_013)"
+        },
+        {
+          "key": "col(paid_df.dim_014).alias(dim_014)"
+        },
+        {
+          "key": "col(paid_df.dim_015).alias(dim_015)"
+        },
+        {
+          "key": "col(paid_df.dim_016).alias(dim_016)"
+        },
+        {
+          "key": "col(paid_df.dim_017).alias(dim_017)"
+        },
+        {
+          "key": "col(paid_df.dim_018).alias(dim_018)"
+        },
+        {
+          "key": "col(paid_df.dim_019).alias(dim_019)"
+        },
+        {
+          "key": "col(paid_df.dim_020).alias(dim_020)"
+        },
+        {
+          "key": "col(paid_df.dim_021).alias(dim_021)"
+        },
+        {
+          "key": "col(paid_df.dim_022).alias(dim_022)"
+        },
+        {
+          "key": "col(paid_df.dim_023).alias(dim_023)"
+        },
+        {
+          "key": "col(paid_df.dim_024).alias(dim_024)"
+        },
+        {
+          "key": "col(paid_df.dim_025).alias(dim_025)"
+        },
+        {
+          "key": "col(paid_df.dim_026).alias(dim_026)"
+        },
+        {
+          "key": "col(paid_df.dim_027).alias(dim_027)"
+        },
+        {
+          "key": "col(paid_df.dim_028).alias(dim_028)"
+        },
+        {
+          "key": "col(paid_df.dim_029).alias(dim_029)"
+        },
+        {
+          "key": "col(paid_df.dim_030).alias(dim_030)"
+        },
+        {
+          "key": "col(paid_df.dim_031).alias(dim_031)"
+        },
+        {
+          "key": "col(paid_df.dim_032).alias(dim_032)"
+        },
+        {
+          "key": "col(paid_df.dim_033).alias(dim_033)"
+        },
+        {
+          "key": "col(paid_df.dim_034).alias(dim_034)"
+        },
+        {
+          "key": "col(paid_df.dim_035).alias(dim_035)"
+        },
+        {
+          "key": "col(paid_df.dim_036).alias(dim_036)"
+        },
+        {
+          "key": "col(paid_df.dim_037).alias(dim_037)"
+        },
+        {
+          "key": "col(paid_df.dim_038).alias(dim_038)"
+        },
+        {
+          "key": "col(paid_df.dim_039).alias(dim_039)"
+        },
+        {
+          "key": "col(paid_df.dim_040).alias(dim_040)"
+        },
+        {
+          "key": "col(paid_df.dim_041).alias(dim_041)"
+        },
+        {
+          "key": "col(paid_df.dim_042).alias(dim_042)"
+        },
+        {
+          "key": "col(paid_df.dim_043).alias(dim_043)"
+        },
+        {
+          "key": "col(paid_df.dim_044).alias(dim_044)"
+        },
+        {
+          "key": "col(paid_df.dim_045).alias(dim_045)"
+        },
+        {
+          "key": "col(paid_df.dim_046).alias(dim_046)"
+        },
+        {
+          "key": "col(paid_df.dim_047).alias(dim_047)"
+        },
+        {
+          "key": "col(paid_df.dim_048).alias(dim_048)"
+        },
+        {
+          "key": "col(paid_df.dim_049).alias(dim_049)"
+        },
+        {
+          "key": "col(paid_df.dim_050).alias(dim_050)"
+        },
+        {
+          "key": "col(paid_df.dim_051).alias(dim_051)"
+        },
+        {
+          "key": "col(paid_df.dim_052).alias(dim_052)"
+        },
+        {
+          "key": "col(paid_df.dim_053).alias(dim_053)"
+        },
+        {
+          "key": "col(paid_df.dim_054).alias(dim_054)"
+        },
+        {
+          "key": "col(paid_df.dim_055).alias(dim_055)"
+        },
+        {
+          "key": "col(paid_df.dim_056).alias(dim_056)"
+        },
+        {
+          "key": "col(paid_df.dim_057).alias(dim_057)"
+        },
+        {
+          "key": "col(paid_df.dim_058).alias(dim_058)"
+        },
+        {
+          "key": "col(paid_df.dim_059).alias(dim_059)"
+        },
+        {
+          "key": "col(paid_df.dim_060).alias(dim_060)"
+        },
+        {
+          "key": "col(paid_df.dim_061).alias(dim_061)"
+        },
+        {
+          "key": "col(paid_df.dim_062).alias(dim_062)"
+        },
+        {
+          "key": "col(paid_df.dim_063).alias(dim_063)"
+        },
+        {
+          "key": "col(paid_df.dim_064).alias(dim_064)"
+        },
+        {
+          "key": "col(paid_df.dim_065).alias(dim_065)"
+        },
+        {
+          "key": "col(paid_df.dim_066).alias(dim_066)"
+        },
+        {
+          "key": "col(paid_df.dim_067).alias(dim_067)"
+        },
+        {
+          "key": "col(paid_df.dim_068).alias(dim_068)"
+        },
+        {
+          "key": "col(paid_df.dim_069).alias(dim_069)"
+        },
+        {
+          "key": "col(paid_df.dim_070).alias(dim_070)"
+        },
+        {
+          "key": "col(paid_df.dim_071).alias(dim_071)"
+        },
+        {
+          "key": "col(paid_df.dim_072).alias(dim_072)"
+        },
+        {
+          "key": "col(paid_df.dim_073).alias(dim_073)"
+        },
+        {
+          "key": "col(paid_df.dim_074).alias(dim_074)"
+        },
+        {
+          "key": "col(paid_df.dim_075).alias(dim_075)"
+        },
+        {
+          "key": "col(paid_df.dim_076).alias(dim_076)"
+        },
+        {
+          "key": "col(paid_df.dim_077).alias(dim_077)"
+        },
+        {
+          "key": "col(paid_df.dim_078).alias(dim_078)"
+        },
+        {
+          "key": "col(paid_df.dim_079).alias(dim_079)"
+        },
+        {
+          "key": "col(paid_df.dim_080).alias(dim_080)"
+        },
+        {
+          "key": "col(paid_df.dim_081).alias(dim_081)"
+        },
+        {
+          "key": "col(paid_df.dim_082).alias(dim_082)"
+        },
+        {
+          "key": "col(paid_df.dim_083).alias(dim_083)"
+        },
+        {
+          "key": "col(paid_df.dim_084).alias(dim_084)"
+        },
+        {
+          "key": "col(paid_df.dim_085).alias(dim_085)"
+        },
+        {
+          "key": "col(paid_df.dim_086).alias(dim_086)"
+        },
+        {
+          "key": "col(paid_df.dim_087).alias(dim_087)"
+        },
+        {
+          "key": "col(paid_df.dim_088).alias(dim_088)"
+        },
+        {
+          "key": "col(paid_df.dim_089).alias(dim_089)"
+        },
+        {
+          "key": "col(paid_df.dim_090).alias(dim_090)"
+        },
+        {
+          "key": "col(paid_df.dim_091).alias(dim_091)"
+        },
+        {
+          "key": "col(paid_df.dim_092).alias(dim_092)"
+        },
+        {
+          "key": "col(paid_df.dim_093).alias(dim_093)"
+        },
+        {
+          "key": "col(paid_df.dim_094).alias(dim_094)"
+        },
+        {
+          "key": "col(paid_df.dim_095).alias(dim_095)"
+        },
+        {
+          "key": "col(paid_df.dim_096).alias(dim_096)"
+        },
+        {
+          "key": "col(paid_df.dim_097).alias(dim_097)"
+        },
+        {
+          "key": "col(paid_df.dim_098).alias(dim_098)"
+        },
+        {
+          "key": "col(paid_df.dim_099).alias(dim_099)"
+        },
+        {
+          "key": "col(paid_df.dim_100).alias(dim_100)"
+        },
+        {
+          "key": "col(paid_df.dim_101).alias(dim_101)"
+        },
+        {
+          "key": "col(paid_df.dim_102).alias(dim_102)"
+        },
+        {
+          "key": "col(paid_df.dim_103).alias(dim_103)"
+        },
+        {
+          "key": "col(paid_df.dim_104).alias(dim_104)"
+        },
+        {
+          "key": "col(paid_df.dim_105).alias(dim_105)"
+        },
+        {
+          "key": "col(paid_df.channel).alias(channel)"
+        }
+      ]
+    },
+    {
+      "ID": "all_events_df.sourceB",
+      "Options": [
+        {
+          "key": "col(owned_df.event_id).alias(event_id)"
+        },
+        {
+          "key": "col(owned_df.event_ts).alias(event_ts)"
+        },
+        {
+          "key": "col(owned_df.user_id).alias(user_id)"
+        },
+        {
+          "key": "col(owned_df.session_id).alias(session_id)"
+        },
+        {
+          "key": "col(owned_df.campaign_id).alias(campaign_id)"
+        },
+        {
+          "key": "col(owned_df.utm_campaign).alias(utm_campaign)"
+        },
+        {
+          "key": "col(owned_df.utm_source).alias(utm_source)"
+        },
+        {
+          "key": "col(owned_df.utm_medium).alias(utm_medium)"
+        },
+        {
+          "key": "col(owned_df.device).alias(device)"
+        },
+        {
+          "key": "col(owned_df.country).alias(country)"
+        },
+        {
+          "key": "col(owned_df.spend).alias(spend)"
+        },
+        {
+          "key": "col(owned_df.impressions).alias(impressions)"
+        },
+        {
+          "key": "col(owned_df.clicks).alias(clicks)"
+        },
+        {
+          "key": "col(owned_df.conversions).alias(conversions)"
+        },
+        {
+          "key": "col(owned_df.revenue).alias(revenue)"
+        },
+        {
+          "key": "col(owned_df.dim_001).alias(dim_001)"
+        },
+        {
+          "key": "col(owned_df.dim_002).alias(dim_002)"
+        },
+        {
+          "key": "col(owned_df.dim_003).alias(dim_003)"
+        },
+        {
+          "key": "col(owned_df.dim_004).alias(dim_004)"
+        },
+        {
+          "key": "col(owned_df.dim_005).alias(dim_005)"
+        },
+        {
+          "key": "col(owned_df.dim_006).alias(dim_006)"
+        },
+        {
+          "key": "col(owned_df.dim_007).alias(dim_007)"
+        },
+        {
+          "key": "col(owned_df.dim_008).alias(dim_008)"
+        },
+        {
+          "key": "col(owned_df.dim_009).alias(dim_009)"
+        },
+        {
+          "key": "col(owned_df.dim_010).alias(dim_010)"
+        },
+        {
+          "key": "col(owned_df.dim_011).alias(dim_011)"
+        },
+        {
+          "key": "col(owned_df.dim_012).alias(dim_012)"
+        },
+        {
+          "key": "col(owned_df.dim_013).alias(dim_013)"
+        },
+        {
+          "key": "col(owned_df.dim_014).alias(dim_014)"
+        },
+        {
+          "key": "col(owned_df.dim_015).alias(dim_015)"
+        },
+        {
+          "key": "col(owned_df.dim_016).alias(dim_016)"
+        },
+        {
+          "key": "col(owned_df.dim_017).alias(dim_017)"
+        },
+        {
+          "key": "col(owned_df.dim_018).alias(dim_018)"
+        },
+        {
+          "key": "col(owned_df.dim_019).alias(dim_019)"
+        },
+        {
+          "key": "col(owned_df.dim_020).alias(dim_020)"
+        },
+        {
+          "key": "col(owned_df.dim_021).alias(dim_021)"
+        },
+        {
+          "key": "col(owned_df.dim_022).alias(dim_022)"
+        },
+        {
+          "key": "col(owned_df.dim_023).alias(dim_023)"
+        },
+        {
+          "key": "col(owned_df.dim_024).alias(dim_024)"
+        },
+        {
+          "key": "col(owned_df.dim_025).alias(dim_025)"
+        },
+        {
+          "key": "col(owned_df.dim_026).alias(dim_026)"
+        },
+        {
+          "key": "col(owned_df.dim_027).alias(dim_027)"
+        },
+        {
+          "key": "col(owned_df.dim_028).alias(dim_028)"
+        },
+        {
+          "key": "col(owned_df.dim_029).alias(dim_029)"
+        },
+        {
+          "key": "col(owned_df.dim_030).alias(dim_030)"
+        },
+        {
+          "key": "col(owned_df.dim_031).alias(dim_031)"
+        },
+        {
+          "key": "col(owned_df.dim_032).alias(dim_032)"
+        },
+        {
+          "key": "col(owned_df.dim_033).alias(dim_033)"
+        },
+        {
+          "key": "col(owned_df.dim_034).alias(dim_034)"
+        },
+        {
+          "key": "col(owned_df.dim_035).alias(dim_035)"
+        },
+        {
+          "key": "col(owned_df.dim_036).alias(dim_036)"
+        },
+        {
+          "key": "col(owned_df.dim_037).alias(dim_037)"
+        },
+        {
+          "key": "col(owned_df.dim_038).alias(dim_038)"
+        },
+        {
+          "key": "col(owned_df.dim_039).alias(dim_039)"
+        },
+        {
+          "key": "col(owned_df.dim_040).alias(dim_040)"
+        },
+        {
+          "key": "col(owned_df.dim_041).alias(dim_041)"
+        },
+        {
+          "key": "col(owned_df.dim_042).alias(dim_042)"
+        },
+        {
+          "key": "col(owned_df.dim_043).alias(dim_043)"
+        },
+        {
+          "key": "col(owned_df.dim_044).alias(dim_044)"
+        },
+        {
+          "key": "col(owned_df.dim_045).alias(dim_045)"
+        },
+        {
+          "key": "col(owned_df.dim_046).alias(dim_046)"
+        },
+        {
+          "key": "col(owned_df.dim_047).alias(dim_047)"
+        },
+        {
+          "key": "col(owned_df.dim_048).alias(dim_048)"
+        },
+        {
+          "key": "col(owned_df.dim_049).alias(dim_049)"
+        },
+        {
+          "key": "col(owned_df.dim_050).alias(dim_050)"
+        },
+        {
+          "key": "col(owned_df.dim_051).alias(dim_051)"
+        },
+        {
+          "key": "col(owned_df.dim_052).alias(dim_052)"
+        },
+        {
+          "key": "col(owned_df.dim_053).alias(dim_053)"
+        },
+        {
+          "key": "col(owned_df.dim_054).alias(dim_054)"
+        },
+        {
+          "key": "col(owned_df.dim_055).alias(dim_055)"
+        },
+        {
+          "key": "col(owned_df.dim_056).alias(dim_056)"
+        },
+        {
+          "key": "col(owned_df.dim_057).alias(dim_057)"
+        },
+        {
+          "key": "col(owned_df.dim_058).alias(dim_058)"
+        },
+        {
+          "key": "col(owned_df.dim_059).alias(dim_059)"
+        },
+        {
+          "key": "col(owned_df.dim_060).alias(dim_060)"
+        },
+        {
+          "key": "col(owned_df.dim_061).alias(dim_061)"
+        },
+        {
+          "key": "col(owned_df.dim_062).alias(dim_062)"
+        },
+        {
+          "key": "col(owned_df.dim_063).alias(dim_063)"
+        },
+        {
+          "key": "col(owned_df.dim_064).alias(dim_064)"
+        },
+        {
+          "key": "col(owned_df.dim_065).alias(dim_065)"
+        },
+        {
+          "key": "col(owned_df.dim_066).alias(dim_066)"
+        },
+        {
+          "key": "col(owned_df.dim_067).alias(dim_067)"
+        },
+        {
+          "key": "col(owned_df.dim_068).alias(dim_068)"
+        },
+        {
+          "key": "col(owned_df.dim_069).alias(dim_069)"
+        },
+        {
+          "key": "col(owned_df.dim_070).alias(dim_070)"
+        },
+        {
+          "key": "col(owned_df.dim_071).alias(dim_071)"
+        },
+        {
+          "key": "col(owned_df.dim_072).alias(dim_072)"
+        },
+        {
+          "key": "col(owned_df.dim_073).alias(dim_073)"
+        },
+        {
+          "key": "col(owned_df.dim_074).alias(dim_074)"
+        },
+        {
+          "key": "col(owned_df.dim_075).alias(dim_075)"
+        },
+        {
+          "key": "col(owned_df.dim_076).alias(dim_076)"
+        },
+        {
+          "key": "col(owned_df.dim_077).alias(dim_077)"
+        },
+        {
+          "key": "col(owned_df.dim_078).alias(dim_078)"
+        },
+        {
+          "key": "col(owned_df.dim_079).alias(dim_079)"
+        },
+        {
+          "key": "col(owned_df.dim_080).alias(dim_080)"
+        },
+        {
+          "key": "col(owned_df.dim_081).alias(dim_081)"
+        },
+        {
+          "key": "col(owned_df.dim_082).alias(dim_082)"
+        },
+        {
+          "key": "col(owned_df.dim_083).alias(dim_083)"
+        },
+        {
+          "key": "col(owned_df.dim_084).alias(dim_084)"
+        },
+        {
+          "key": "col(owned_df.dim_085).alias(dim_085)"
+        },
+        {
+          "key": "col(owned_df.dim_086).alias(dim_086)"
+        },
+        {
+          "key": "col(owned_df.dim_087).alias(dim_087)"
+        },
+        {
+          "key": "col(owned_df.dim_088).alias(dim_088)"
+        },
+        {
+          "key": "col(owned_df.dim_089).alias(dim_089)"
+        },
+        {
+          "key": "col(owned_df.dim_090).alias(dim_090)"
+        },
+        {
+          "key": "col(owned_df.dim_091).alias(dim_091)"
+        },
+        {
+          "key": "col(owned_df.dim_092).alias(dim_092)"
+        },
+        {
+          "key": "col(owned_df.dim_093).alias(dim_093)"
+        },
+        {
+          "key": "col(owned_df.dim_094).alias(dim_094)"
+        },
+        {
+          "key": "col(owned_df.dim_095).alias(dim_095)"
+        },
+        {
+          "key": "col(owned_df.dim_096).alias(dim_096)"
+        },
+        {
+          "key": "col(owned_df.dim_097).alias(dim_097)"
+        },
+        {
+          "key": "col(owned_df.dim_098).alias(dim_098)"
+        },
+        {
+          "key": "col(owned_df.dim_099).alias(dim_099)"
+        },
+        {
+          "key": "col(owned_df.dim_100).alias(dim_100)"
+        },
+        {
+          "key": "col(owned_df.dim_101).alias(dim_101)"
+        },
+        {
+          "key": "col(owned_df.dim_102).alias(dim_102)"
+        },
+        {
+          "key": "col(owned_df.dim_103).alias(dim_103)"
+        },
+        {
+          "key": "col(owned_df.dim_104).alias(dim_104)"
+        },
+        {
+          "key": "col(owned_df.dim_105).alias(dim_105)"
+        },
+        {
+          "key": "col(owned_df.channel).alias(channel)"
+        }
+      ]
+    },
+    {
+      "ID": "events_campaign_df",
+      "Options": [
+        {
+          "key": "col(all_events_df.event_id).alias(event_id)"
+        },
+        {
+          "key": "col(all_events_df.event_ts).alias(event_ts)"
+        },
+        {
+          "key": "col(all_events_df.user_id).alias(user_id)"
+        },
+        {
+          "key": "col(all_events_df.session_id).alias(session_id)"
+        },
+        {
+          "key": "col(all_events_df.campaign_id).alias(campaign_id)"
+        },
+        {
+          "key": "col(all_events_df.utm_campaign).alias(utm_campaign)"
+        },
+        {
+          "key": "col(all_events_df.utm_source).alias(utm_source)"
+        },
+        {
+          "key": "col(all_events_df.utm_medium).alias(utm_medium)"
+        },
+        {
+          "key": "col(all_events_df.device).alias(device)"
+        },
+        {
+          "key": "col(all_events_df.country).alias(country)"
+        },
+        {
+          "key": "col(all_events_df.spend).alias(spend)"
+        },
+        {
+          "key": "col(all_events_df.impressions).alias(impressions)"
+        },
+        {
+          "key": "col(all_events_df.clicks).alias(clicks)"
+        },
+        {
+          "key": "col(all_events_df.conversions).alias(conversions)"
+        },
+        {
+          "key": "col(all_events_df.revenue).alias(revenue)"
+        },
+        {
+          "key": "col(all_events_df.dim_001).alias(dim_001)"
+        },
+        {
+          "key": "col(all_events_df.dim_002).alias(dim_002)"
+        },
+        {
+          "key": "col(all_events_df.dim_003).alias(dim_003)"
+        },
+        {
+          "key": "col(all_events_df.dim_004).alias(dim_004)"
+        },
+        {
+          "key": "col(all_events_df.dim_005).alias(dim_005)"
+        },
+        {
+          "key": "col(all_events_df.dim_006).alias(dim_006)"
+        },
+        {
+          "key": "col(all_events_df.dim_007).alias(dim_007)"
+        },
+        {
+          "key": "col(all_events_df.dim_008).alias(dim_008)"
+        },
+        {
+          "key": "col(all_events_df.dim_009).alias(dim_009)"
+        },
+        {
+          "key": "col(all_events_df.dim_010).alias(dim_010)"
+        },
+        {
+          "key": "col(all_events_df.dim_011).alias(dim_011)"
+        },
+        {
+          "key": "col(all_events_df.dim_012).alias(dim_012)"
+        },
+        {
+          "key": "col(all_events_df.dim_013).alias(dim_013)"
+        },
+        {
+          "key": "col(all_events_df.dim_014).alias(dim_014)"
+        },
+        {
+          "key": "col(all_events_df.dim_015).alias(dim_015)"
+        },
+        {
+          "key": "col(all_events_df.dim_016).alias(dim_016)"
+        },
+        {
+          "key": "col(all_events_df.dim_017).alias(dim_017)"
+        },
+        {
+          "key": "col(all_events_df.dim_018).alias(dim_018)"
+        },
+        {
+          "key": "col(all_events_df.dim_019).alias(dim_019)"
+        },
+        {
+          "key": "col(all_events_df.dim_020).alias(dim_020)"
+        },
+        {
+          "key": "col(all_events_df.dim_021).alias(dim_021)"
+        },
+        {
+          "key": "col(all_events_df.dim_022).alias(dim_022)"
+        },
+        {
+          "key": "col(all_events_df.dim_023).alias(dim_023)"
+        },
+        {
+          "key": "col(all_events_df.dim_024).alias(dim_024)"
+        },
+        {
+          "key": "col(all_events_df.dim_025).alias(dim_025)"
+        },
+        {
+          "key": "col(all_events_df.dim_026).alias(dim_026)"
+        },
+        {
+          "key": "col(all_events_df.dim_027).alias(dim_027)"
+        },
+        {
+          "key": "col(all_events_df.dim_028).alias(dim_028)"
+        },
+        {
+          "key": "col(all_events_df.dim_029).alias(dim_029)"
+        },
+        {
+          "key": "col(all_events_df.dim_030).alias(dim_030)"
+        },
+        {
+          "key": "col(all_events_df.dim_031).alias(dim_031)"
+        },
+        {
+          "key": "col(all_events_df.dim_032).alias(dim_032)"
+        },
+        {
+          "key": "col(all_events_df.dim_033).alias(dim_033)"
+        },
+        {
+          "key": "col(all_events_df.dim_034).alias(dim_034)"
+        },
+        {
+          "key": "col(all_events_df.dim_035).alias(dim_035)"
+        },
+        {
+          "key": "col(all_events_df.dim_036).alias(dim_036)"
+        },
+        {
+          "key": "col(all_events_df.dim_037).alias(dim_037)"
+        },
+        {
+          "key": "col(all_events_df.dim_038).alias(dim_038)"
+        },
+        {
+          "key": "col(all_events_df.dim_039).alias(dim_039)"
+        },
+        {
+          "key": "col(all_events_df.dim_040).alias(dim_040)"
+        },
+        {
+          "key": "col(all_events_df.dim_041).alias(dim_041)"
+        },
+        {
+          "key": "col(all_events_df.dim_042).alias(dim_042)"
+        },
+        {
+          "key": "col(all_events_df.dim_043).alias(dim_043)"
+        },
+        {
+          "key": "col(all_events_df.dim_044).alias(dim_044)"
+        },
+        {
+          "key": "col(all_events_df.dim_045).alias(dim_045)"
+        },
+        {
+          "key": "col(all_events_df.dim_046).alias(dim_046)"
+        },
+        {
+          "key": "col(all_events_df.dim_047).alias(dim_047)"
+        },
+        {
+          "key": "col(all_events_df.dim_048).alias(dim_048)"
+        },
+        {
+          "key": "col(all_events_df.dim_049).alias(dim_049)"
+        },
+        {
+          "key": "col(all_events_df.dim_050).alias(dim_050)"
+        },
+        {
+          "key": "col(all_events_df.dim_051).alias(dim_051)"
+        },
+        {
+          "key": "col(all_events_df.dim_052).alias(dim_052)"
+        },
+        {
+          "key": "col(all_events_df.dim_053).alias(dim_053)"
+        },
+        {
+          "key": "col(all_events_df.dim_054).alias(dim_054)"
+        },
+        {
+          "key": "col(all_events_df.dim_055).alias(dim_055)"
+        },
+        {
+          "key": "col(all_events_df.dim_056).alias(dim_056)"
+        },
+        {
+          "key": "col(all_events_df.dim_057).alias(dim_057)"
+        },
+        {
+          "key": "col(all_events_df.dim_058).alias(dim_058)"
+        },
+        {
+          "key": "col(all_events_df.dim_059).alias(dim_059)"
+        },
+        {
+          "key": "col(all_events_df.dim_060).alias(dim_060)"
+        },
+        {
+          "key": "col(all_events_df.dim_061).alias(dim_061)"
+        },
+        {
+          "key": "col(all_events_df.dim_062).alias(dim_062)"
+        },
+        {
+          "key": "col(all_events_df.dim_063).alias(dim_063)"
+        },
+        {
+          "key": "col(all_events_df.dim_064).alias(dim_064)"
+        },
+        {
+          "key": "col(all_events_df.dim_065).alias(dim_065)"
+        },
+        {
+          "key": "col(all_events_df.dim_066).alias(dim_066)"
+        },
+        {
+          "key": "col(all_events_df.dim_067).alias(dim_067)"
+        },
+        {
+          "key": "col(all_events_df.dim_068).alias(dim_068)"
+        },
+        {
+          "key": "col(all_events_df.dim_069).alias(dim_069)"
+        },
+        {
+          "key": "col(all_events_df.dim_070).alias(dim_070)"
+        },
+        {
+          "key": "col(all_events_df.dim_071).alias(dim_071)"
+        },
+        {
+          "key": "col(all_events_df.dim_072).alias(dim_072)"
+        },
+        {
+          "key": "col(all_events_df.dim_073).alias(dim_073)"
+        },
+        {
+          "key": "col(all_events_df.dim_074).alias(dim_074)"
+        },
+        {
+          "key": "col(all_events_df.dim_075).alias(dim_075)"
+        },
+        {
+          "key": "col(all_events_df.dim_076).alias(dim_076)"
+        },
+        {
+          "key": "col(all_events_df.dim_077).alias(dim_077)"
+        },
+        {
+          "key": "col(all_events_df.dim_078).alias(dim_078)"
+        },
+        {
+          "key": "col(all_events_df.dim_079).alias(dim_079)"
+        },
+        {
+          "key": "col(all_events_df.dim_080).alias(dim_080)"
+        },
+        {
+          "key": "col(all_events_df.dim_081).alias(dim_081)"
+        },
+        {
+          "key": "col(all_events_df.dim_082).alias(dim_082)"
+        },
+        {
+          "key": "col(all_events_df.dim_083).alias(dim_083)"
+        },
+        {
+          "key": "col(all_events_df.dim_084).alias(dim_084)"
+        },
+        {
+          "key": "col(all_events_df.dim_085).alias(dim_085)"
+        },
+        {
+          "key": "col(all_events_df.dim_086).alias(dim_086)"
+        },
+        {
+          "key": "col(all_events_df.dim_087).alias(dim_087)"
+        },
+        {
+          "key": "col(all_events_df.dim_088).alias(dim_088)"
+        },
+        {
+          "key": "col(all_events_df.dim_089).alias(dim_089)"
+        },
+        {
+          "key": "col(all_events_df.dim_090).alias(dim_090)"
+        },
+        {
+          "key": "col(all_events_df.dim_091).alias(dim_091)"
+        },
+        {
+          "key": "col(all_events_df.dim_092).alias(dim_092)"
+        },
+        {
+          "key": "col(all_events_df.dim_093).alias(dim_093)"
+        },
+        {
+          "key": "col(all_events_df.dim_094).alias(dim_094)"
+        },
+        {
+          "key": "col(all_events_df.dim_095).alias(dim_095)"
+        },
+        {
+          "key": "col(all_events_df.dim_096).alias(dim_096)"
+        },
+        {
+          "key": "col(all_events_df.dim_097).alias(dim_097)"
+        },
+        {
+          "key": "col(all_events_df.dim_098).alias(dim_098)"
+        },
+        {
+          "key": "col(all_events_df.dim_099).alias(dim_099)"
+        },
+        {
+          "key": "col(all_events_df.dim_100).alias(dim_100)"
+        },
+        {
+          "key": "col(all_events_df.dim_101).alias(dim_101)"
+        },
+        {
+          "key": "col(all_events_df.dim_102).alias(dim_102)"
+        },
+        {
+          "key": "col(all_events_df.dim_103).alias(dim_103)"
+        },
+        {
+          "key": "col(all_events_df.dim_104).alias(dim_104)"
+        },
+        {
+          "key": "col(all_events_df.dim_105).alias(dim_105)"
+        },
+        {
+          "key": "col(all_events_df.channel).alias(channel)"
+        },
+        {
+          "key": "col(campaign_df.campaign_name).alias(campaign_name)"
+        },
+        {
+          "key": "col(campaign_df.channel_owner).alias(channel_owner)"
+        }
+      ]
+    },
+    {
+      "ID": "events_campaign_df.joinExpression",
+      "Options": [
+        {
+          "key": "expr(all_events_df.campaign_id == campaign_df.campaign_id)"
+        },
+        {
+          "key": "expr(all_events_df.utm_campaign == campaign_df.utm_campaign)"
+        }
+      ]
+    },
+    {
+      "ID": "daily_campaign_df.groupBy",
+      "Options": [
+        {
+          "key": "col(events_campaign_df.campaign_id).alias(campaign_id)"
+        },
+        {
+          "key": "col(events_campaign_df.campaign_name).alias(campaign_name)"
+        },
+        {
+          "key": "col(events_campaign_df.channel).alias(channel)"
+        }
+      ]
+    },
+    {
+      "ID": "daily_campaign_df.agg",
+      "Options": [
+        {
+          "key": "expr(SUM(events_campaign_df.spend)).alias(spend)"
+        },
+        {
+          "key": "expr(SUM(events_campaign_df.clicks)).alias(clicks)"
+        },
+        {
+          "key": "expr(SUM(events_campaign_df.revenue)).alias(revenue)"
+        },
+        {
+          "key": "expr(SUM(events_campaign_df.revenue) / SUM(events_campaign_df.spend)).alias(roas)"
+        },
+        {
+          "key": "expr(SUM(events_campaign_df.clicks) / SUM(events_campaign_df.impressions)).alias(ctr)"
+        }
+      ]
+    }
+  ],
+  "derivedDfPipelineMapSrcMap": [
+    {
+      "ID": "search_std_df",
+      "Options": [
+        {
+          "key": "source",
+          "value": "search_df"
+        }
+      ]
+    },
+    {
+      "ID": "social_std_df",
+      "Options": [
+        {
+          "key": "source",
+          "value": "social_df"
+        }
+      ]
+    },
+    {
+      "ID": "display_std_df",
+      "Options": [
+        {
+          "key": "source",
+          "value": "display_df"
+        }
+      ]
+    },
+    {
+      "ID": "email_std_df",
+      "Options": [
+        {
+          "key": "source",
+          "value": "email_df"
+        }
+      ]
+    },
+    {
+      "ID": "daily_campaign_df",
+      "Options": [
+        {
+          "key": "source",
+          "value": "events_campaign_df"
+        }
+      ]
+    }
+  ],
+  "derivedDfPipelineJoiSrcMap": [
+    {
+      "ID": "paid_df",
+      "Options": [
+        {
+          "key": "sourceA",
+          "value": "search_std_df"
+        },
+        {
+          "key": "sourceB",
+          "value": "social_std_df"
+        }
+      ]
+    },
+    {
+      "ID": "owned_df",
+      "Options": [
+        {
+          "key": "sourceA",
+          "value": "display_std_df"
+        },
+        {
+          "key": "sourceB",
+          "value": "email_std_df"
+        }
+      ]
+    },
+    {
+      "ID": "all_events_df",
+      "Options": [
+        {
+          "key": "sourceA",
+          "value": "paid_df"
+        },
+        {
+          "key": "sourceB",
+          "value": "owned_df"
+        }
+      ]
+    },
+    {
+      "ID": "events_campaign_df",
+      "Options": [
+        {
+          "key": "joinType",
+          "value": "left"
+        },
+        {
+          "key": "sourceA",
+          "value": "all_events_df"
+        },
+        {
+          "key": "sourceB",
+          "value": "campaign_df"
+        }
+      ]
+    }
+  ],
+  "sourceDfPipeline": [
+    {
+      "ID": "search_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "parquet"
+        },
+        {
+          "key": "source",
+          "value": 900000001
+        }
+      ]
+    },
+    {
+      "ID": "social_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "jdbc"
+        },
+        {
+          "key": "connection",
+          "value": 61
+        },
+        {
+          "key": "source",
+          "value": 900000002
+        }
+      ]
+    },
+    {
+      "ID": "display_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "jdbc"
+        },
+        {
+          "key": "connection",
+          "value": 62
+        },
+        {
+          "key": "source",
+          "value": 900000003
+        }
+      ]
+    },
+    {
+      "ID": "email_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "hive"
+        },
+        {
+          "key": "connection",
+          "value": 63
+        },
+        {
+          "key": "source",
+          "value": 900000004
+        }
+      ]
+    },
+    {
+      "ID": "campaign_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "jdbc"
+        },
+        {
+          "key": "connection",
+          "value": 61
+        },
+        {
+          "key": "source",
+          "value": 900000005
+        }
+      ]
+    }
+  ],
+  "derivedDfPipeline": [
+    {
+      "ID": "search_std_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "map"
+        }
+      ]
+    },
+    {
+      "ID": "social_std_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "map"
+        }
+      ]
+    },
+    {
+      "ID": "display_std_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "map"
+        }
+      ]
+    },
+    {
+      "ID": "email_std_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "map"
+        }
+      ]
+    },
+    {
+      "ID": "paid_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "union"
+        }
+      ]
+    },
+    {
+      "ID": "owned_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "union"
+        }
+      ]
+    },
+    {
+      "ID": "all_events_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "union"
+        }
+      ]
+    },
+    {
+      "ID": "events_campaign_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "join"
+        }
+      ]
+    },
+    {
+      "ID": "daily_campaign_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "agg"
+        }
+      ]
+    }
+  ],
+  "outputDfPipeline": [
+    {
+      "ID": "events_campaign_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "parquet"
+        },
+        {
+          "key": "target",
+          "value": 6101001
+        }
+      ]
+    },
+    {
+      "ID": "daily_campaign_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "jdbc"
+        },
+        {
+          "key": "target",
+          "value": 6101002
+        },
+        {
+          "key": "connection",
+          "value": 64
+        }
+      ]
+    }
+  ],
+  "tgtDFsMP": [
+    {
+      "ID": "6101001.FORMAT",
+      "Options": [
+        {
+          "key": "parquet"
+        }
+      ]
+    },
+    {
+      "ID": "6101001.TABLE",
+      "Options": [
+        {
+          "key": "/data/out/mkt/events_wide"
+        }
+      ]
+    },
+    {
+      "ID": "6101002.FORMAT",
+      "Options": [
+        {
+          "key": "jdbc"
+        }
+      ]
+    },
+    {
+      "ID": "6101002.TABLE",
+      "Options": [
+        {
+          "key": "mkt.daily_campaign"
+        }
+      ]
+    }
+  ],
+  "tgtDFsOptionsMP": [
+    {
+      "ID": "6101001.OPTIONS",
+      "Options": [
+        {
+          "key": "mode",
+          "value": "overwrite"
+        },
+        {
+          "key": "partitionBy",
+          "value": "channel"
+        }
+      ]
+    },
+    {
+      "ID": "6101002.OPTIONS",
+      "Options": [
+        {
+          "key": "mode",
+          "value": "overwrite"
+        }
+      ]
+    }
+  ]
+}

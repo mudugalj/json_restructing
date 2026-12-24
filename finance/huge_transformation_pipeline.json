@@ -1,0 +1,302 @@
+{
+  "variablesMP": [
+    {
+      "ID": "FIN_HUGE_OPTIMIZATION_TEST",
+      "Options": [
+        {
+          "key": "report_month",
+          "value": "2026-03"
+        },
+        {
+          "key": "env",
+          "value": "prod"
+        }
+      ]
+    }
+  ],
+  "connectionDetailsMP": [
+    {
+      "ID": 10,
+      "Options": [
+        {
+          "key": "driver",
+          "value": "org.postgresql.Driver"
+        },
+        {
+          "key": "url",
+          "value": "jdbc:postgresql://db:5432/finance"
+        }
+      ]
+    }
+  ],
+  "srcDFsOptionsMP": [
+    {
+      "ID": "9001.OPTIONS",
+      "Options": [
+        {
+          "key": "query",
+          "value": "SELECT tx_id, account_id, amount, currency, tx_date FROM transactions WHERE status='CLEARED'"
+        }
+      ]
+    }
+  ],
+  "derivedDfPipelineMappingMap": [
+    {
+      "ID": "tx_base",
+      "Options": [
+        {
+          "key": "col(tx_id).alias(tx_id)"
+        },
+        {
+          "key": "col(account_id).alias(account_id)"
+        },
+        {
+          "key": "col(amount).alias(amount)"
+        },
+        {
+          "key": "col(currency).alias(currency)"
+        },
+        {
+          "key": "col(tx_date).alias(tx_date)"
+        }
+      ]
+    },
+    {
+      "ID": "tx_with_usd",
+      "Options": [
+        {
+          "key": "col(tx_id)"
+        },
+        {
+          "key": "col(acount_id)"
+        },
+        {
+          "key": "col(amount)"
+        },
+        {
+          "key": "col(currency)"
+        },
+        {
+          "key": "col(tx_date)"
+        },
+        {
+          "key": "expr(CASE WHEN currency='EUR' THEN amount * 1.10 ELSE amount END).alias(amount_usd)"
+        }
+      ]
+    },
+    {
+      "ID": "tx_with_fee",
+      "Options": [
+        {
+          "key": "col(tx_id)"
+        },
+        {
+          "key": "col(acount_id)"
+        },
+        {
+          "key": "col(amount)"
+        },
+        {
+          "key": "col(currency)"
+        },
+        {
+          "key": "col(tx_date)"
+        },
+        {
+          "key": "col(amount_usd)"
+        },
+        {
+          "key": "expr(amount_usd * 0.015).alias(processing_fee)"
+        }
+      ]
+    },
+    {
+      "ID": "tx_with_net",
+      "Options": [
+        {
+          "key": "col(tx_id)"
+        },
+        {
+          "key": "col(acount_id)"
+        },
+        {
+          "key": "col(amount)"
+        },
+        {
+          "key": "col(currency)"
+        },
+        {
+          "key": "col(tx_date)"
+        },
+        {
+          "key": "col(amount_usd)"
+        },
+        {
+          "key": "col(processing_fee)"
+        },
+        {
+          "key": "expr(amount_usd - processing_fee).alias(net_amount)"
+        }
+      ]
+    },
+    {
+      "ID": "tx_final_formatting",
+      "Options": [
+        {
+          "key": "col(tx_id)"
+        },
+        {
+          "key": "col(acount_id)"
+        },
+        {
+          "key": "col(tx_date)"
+        },
+        {
+          "key": "expr(ROUND(net_amount, 2)).alias(net_amount)"
+        }
+      ]
+    }
+  ],
+  "derivedDfPipelineMapSrcMap": [
+    {
+      "ID": "tx_base",
+      "Options": [
+        {
+          "key": "source",
+          "value": "src_fin_transactions"
+        }
+      ]
+    },
+    {
+      "ID": "tx_with_usd",
+      "Options": [
+        {
+          "key": "source",
+          "value": "tx_base"
+        }
+      ]
+    },
+    {
+      "ID": "tx_with_fee",
+      "Options": [
+        {
+          "key": "source",
+          "value": "tx_with_usd"
+        }
+      ]
+    },
+    {
+      "ID": "tx_with_net",
+      "Options": [
+        {
+          "key": "source",
+          "value": "tx_with_fee"
+        }
+      ]
+    },
+    {
+      "ID": "tx_final_formatting",
+      "Options": [
+        {
+          "key": "source",
+          "value": "tx_with_net"
+        }
+      ]
+    }
+  ],
+  "sourceDfPipeline": [
+    {
+      "ID": "src_fin_transactions",
+      "Options": [
+        {
+          "key": "type",
+          "value": "jdbc"
+        },
+        {
+          "key": "connection",
+          "value": 10
+        },
+        {
+          "key": "source",
+          "value": 9001
+        }
+      ]
+    }
+  ],
+  "derivedDfPipeline": [
+    {
+      "ID": "tx_base",
+      "Options": [
+        {
+          "key": "type",
+          "value": "map"
+        }
+      ]
+    },
+    {
+      "ID": "tx_with_usd",
+      "Options": [
+        {
+          "key": "type",
+          "value": "map"
+        }
+      ]
+    },
+    {
+      "ID": "tx_with_fee",
+      "Options": [
+        {
+          "key": "type",
+          "value": "map"
+        }
+      ]
+    },
+    {
+      "ID": "tx_with_net",
+      "Options": [
+        {
+          "key": "type",
+          "value": "map"
+        }
+      ]
+    },
+    {
+      "ID": "tx_final_formatting",
+      "Options": [
+        {
+          "key": "type",
+          "value": "map"
+        }
+      ]
+    }
+  ],
+  "outputDfPipeline": [
+    {
+      "ID": "tx_final_formatting",
+      "Options": [
+        {
+          "key": "type",
+          "value": "jdbc"
+        },
+        {
+          "key": "target",
+          "value": 9002
+        },
+        {
+          "key": "connection",
+          "value": 10
+        }
+      ]
+    }
+  ],
+  "tgtDFsMP": [
+    {
+      "ID": "9002.TABLE",
+      "Options": [
+        {
+          "key": "fact_transactions_cleaned"
+        }
+      ]
+    }
+  ]
+}

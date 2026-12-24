@@ -1,0 +1,1872 @@
+{
+  "variablesMP": [
+    {
+      "ID": "CUSTOMER_360_JOB",
+      "Options": [
+        {
+          "key": "as_of_date",
+          "value": "2025-12-31"
+        },
+        {
+          "key": "min_orders",
+          "value": "1"
+        },
+        {
+          "key": "market",
+          "value": "US"
+        }
+      ]
+    }
+  ],
+  "connectionDetailsMP": [
+    {
+      "ID": 10,
+      "Options": [
+        {
+          "key": "driver",
+          "value": "org.postgresql.Driver"
+        },
+        {
+          "key": "url",
+          "value": "jdbc:postgresql://pg-ops:5432/ops"
+        },
+        {
+          "key": "user",
+          "value": "crm_etl"
+        },
+        {
+          "key": "password",
+          "value": "REDACTED"
+        },
+        {
+          "key": "fetchsize",
+          "value": 10000
+        }
+      ]
+    },
+    {
+      "ID": 20,
+      "Options": [
+        {
+          "key": "driver",
+          "value": "com.mysql.cj.jdbc.Driver"
+        },
+        {
+          "key": "url",
+          "value": "jdbc:mysql://mysql-ref:3306/refdata"
+        },
+        {
+          "key": "user",
+          "value": "web_etl"
+        },
+        {
+          "key": "password",
+          "value": "REDACTED"
+        }
+      ]
+    },
+    {
+      "ID": 30,
+      "Options": [
+        {
+          "key": "driver",
+          "value": "oracle.jdbc.OracleDriver"
+        },
+        {
+          "key": "url",
+          "value": "jdbc:oracle:thin:@ora-fin:1521/FINPDB"
+        },
+        {
+          "key": "user",
+          "value": "pos_etl"
+        },
+        {
+          "key": "password",
+          "value": "REDACTED"
+        }
+      ]
+    },
+    {
+      "ID": 40,
+      "Options": [
+        {
+          "key": "driver",
+          "value": "org.apache.hive.jdbc.HiveDriver"
+        },
+        {
+          "key": "url",
+          "value": "jdbc:hive2://hive-gw:10000/default"
+        },
+        {
+          "key": "user",
+          "value": "svc_hive"
+        }
+      ]
+    }
+  ],
+  "srcDFsOptionsMP": [
+    {
+      "ID": "900000001.OPTIONS",
+      "Options": [
+        {
+          "key": "query",
+          "value": "SELECT crm_customer_id, first_name, last_name, email, phone, birth_date, gender, street, city, state, postal_code, country, segment, account_manager, created_at, updated_at, status, preferred_channel, language, loyalty_id, crm_attr_01, crm_attr_02, crm_attr_03, crm_attr_04, crm_attr_05, crm_attr_06, crm_attr_07, crm_attr_08, crm_attr_09, crm_attr_10, crm_attr_11, crm_attr_12, crm_attr_13, crm_attr_14, crm_attr_15, crm_attr_16, crm_attr_17, crm_attr_18, crm_attr_19, crm_attr_20 FROM crm.customers WHERE status <> 'DELETED' AND country = '${market}'"
+        }
+      ]
+    },
+    {
+      "ID": "900000002.OPTIONS",
+      "Options": [
+        {
+          "key": "query",
+          "value": "SELECT web_account_id, crm_customer_id, email, phone, signup_date, last_login, device_type, marketing_opt_in, referrer, utm_source, web_attr_01, web_attr_02, web_attr_03, web_attr_04, web_attr_05, web_attr_06, web_attr_07, web_attr_08, web_attr_09, web_attr_10, web_attr_11, web_attr_12, web_attr_13, web_attr_14, web_attr_15 FROM web_accounts"
+        }
+      ]
+    },
+    {
+      "ID": "900000003.OPTIONS",
+      "Options": [
+        {
+          "key": "query",
+          "value": "SELECT member_id, loyalty_id, phone, store_id, join_date, tier, points_balance, last_visit, pos_attr_01, pos_attr_02, pos_attr_03, pos_attr_04, pos_attr_05, pos_attr_06, pos_attr_07, pos_attr_08, pos_attr_09, pos_attr_10, pos_attr_11, pos_attr_12 FROM pos_members"
+        }
+      ]
+    },
+    {
+      "ID": "900000004.OPTIONS",
+      "Options": [
+        {
+          "key": "path",
+          "value": "/data/support/contacts"
+        }
+      ]
+    },
+    {
+      "ID": "900000005.OPTIONS",
+      "Options": [
+        {
+          "key": "dbtable",
+          "value": "(SELECT customer_ref, COUNT(*) AS order_count, SUM(order_total) AS lifetime_value, MAX(order_date) AS last_order_date FROM orders WHERE order_date <= DATE '${as_of_date}' GROUP BY customer_ref) o"
+        }
+      ]
+    },
+    {
+      "ID": "900000006.OPTIONS",
+      "Options": [
+        {
+          "key": "dbtable",
+          "value": "privacy.consent_events"
+        }
+      ]
+    }
+  ],
+  "derivedDfPipelineMappingMap": [
+    {
+      "ID": "crm_base_df",
+      "Options": [
+        {
+          "key": "col(crm_customers_df.crm_customer_id).alias(crm_customer_id)"
+        },
+        {
+          "key": "col(crm_customers_df.first_name).alias(first_name)"
+        },
+        {
+          "key": "col(crm_customers_df.last_name).alias(last_name)"
+        },
+        {
+          "key": "col(crm_customers_df.email).alias(email)"
+        },
+        {
+          "key": "col(crm_customers_df.phone).alias(phone)"
+        },
+        {
+          "key": "col(crm_customers_df.birth_date).alias(birth_date)"
+        },
+        {
+          "key": "col(crm_customers_df.gender).alias(gender)"
+        },
+        {
+          "key": "col(crm_customers_df.street).alias(street)"
+        },
+        {
+          "key": "col(crm_customers_df.city).alias(city)"
+        },
+        {
+          "key": "col(crm_customers_df.state).alias(state)"
+        },
+        {
+          "key": "col(crm_customers_df.postal_code).alias(postal_code)"
+        },
+        {
+          "key": "col(crm_customers_df.country).alias(country)"
+        },
+        {
+          "key": "col(crm_customers_df.segment).alias(segment)"
+        },
+        {
+          "key": "col(crm_customers_df.account_manager).alias(account_manager)"
+        },
+        {
+          "key": "col(crm_customers_df.created_at).alias(created_at)"
+        },
+        {
+          "key": "col(crm_customers_df.updated_at).alias(updated_at)"
+        },
+        {
+          "key": "col(crm_customers_df.status).alias(status)"
+        },
+        {
+          "key": "col(crm_customers_df.preferred_channel).alias(preferred_channel)"
+        },
+        {
+          "key": "col(crm_customers_df.language).alias(language)"
+        },
+        {
+          "key": "col(crm_customers_df.loyalty_id).alias(loyalty_id)"
+        },
+        {
+          "key": "col(crm_customers_df.crm_attr_01).alias(crm_attr_01)"
+        },
+        {
+          "key": "col(crm_customers_df.crm_attr_02).alias(crm_attr_02)"
+        },
+        {
+          "key": "col(crm_customers_df.crm_attr_03).alias(crm_attr_03)"
+        },
+        {
+          "key": "col(crm_customers_df.crm_attr_04).alias(crm_attr_04)"
+        },
+        {
+          "key": "col(crm_customers_df.crm_attr_05).alias(crm_attr_05)"
+        },
+        {
+          "key": "col(crm_customers_df.crm_attr_06).alias(crm_attr_06)"
+        },
+        {
+          "key": "col(crm_customers_df.crm_attr_07).alias(crm_attr_07)"
+        },
+        {
+          "key": "col(crm_customers_df.crm_attr_08).alias(crm_attr_08)"
+        },
+        {
+          "key": "col(crm_customers_df.crm_attr_09).alias(crm_attr_09)"
+        },
+        {
+          "key": "col(crm_customers_df.crm_attr_10).alias(crm_attr_10)"
+        },
+        {
+          "key": "col(crm_customers_df.crm_attr_11).alias(crm_attr_11)"
+        },
+        {
+          "key": "col(crm_customers_df.crm_attr_12).alias(crm_attr_12)"
+        },
+        {
+          "key": "col(crm_customers_df.crm_attr_13).alias(crm_attr_13)"
+        },
+        {
+          "key": "col(crm_customers_df.crm_attr_14).alias(crm_attr_14)"
+        },
+        {
+          "key": "col(crm_customers_df.crm_attr_15).alias(crm_attr_15)"
+        },
+        {
+          "key": "col(crm_customers_df.crm_attr_16).alias(crm_attr_16)"
+        },
+        {
+          "key": "col(crm_customers_df.crm_attr_17).alias(crm_attr_17)"
+        },
+        {
+          "key": "col(crm_customers_df.crm_attr_18).alias(crm_attr_18)"
+        },
+        {
+          "key": "col(crm_customers_df.crm_attr_19).alias(crm_attr_19)"
+        },
+        {
+          "key": "col(crm_customers_df.crm_attr_20).alias(crm_attr_20)"
+        },
+        {
+          "key": "expr(LOWER(TRIM(crm_customers_df.email))).alias(email_norm)"
+        },
+        {
+          "key": "expr(REGEXP_REPLACE(crm_customers_df.phone, '[^0-9]', '')).alias(phone_norm)"
+        }
+      ]
+    },
+    {
+      "ID": "web_base_df",
+      "Options": [
+        {
+          "key": "col(web_accounts_df.web_account_id).alias(web_account_id)"
+        },
+        {
+          "key": "col(web_accounts_df.crm_customer_id).alias(crm_customer_id)"
+        },
+        {
+          "key": "col(web_accounts_df.email).alias(email)"
+        },
+        {
+          "key": "col(web_accounts_df.phone).alias(phone)"
+        },
+        {
+          "key": "col(web_accounts_df.signup_date).alias(signup_date)"
+        },
+        {
+          "key": "col(web_accounts_df.last_login).alias(last_login)"
+        },
+        {
+          "key": "col(web_accounts_df.device_type).alias(device_type)"
+        },
+        {
+          "key": "col(web_accounts_df.marketing_opt_in).alias(marketing_opt_in)"
+        },
+        {
+          "key": "col(web_accounts_df.referrer).alias(referrer)"
+        },
+        {
+          "key": "col(web_accounts_df.utm_source).alias(utm_source)"
+        },
+        {
+          "key": "col(web_accounts_df.web_attr_01).alias(web_attr_01)"
+        },
+        {
+          "key": "col(web_accounts_df.web_attr_02).alias(web_attr_02)"
+        },
+        {
+          "key": "col(web_accounts_df.web_attr_03).alias(web_attr_03)"
+        },
+        {
+          "key": "col(web_accounts_df.web_attr_04).alias(web_attr_04)"
+        },
+        {
+          "key": "col(web_accounts_df.web_attr_05).alias(web_attr_05)"
+        },
+        {
+          "key": "col(web_accounts_df.web_attr_06).alias(web_attr_06)"
+        },
+        {
+          "key": "col(web_accounts_df.web_attr_07).alias(web_attr_07)"
+        },
+        {
+          "key": "col(web_accounts_df.web_attr_08).alias(web_attr_08)"
+        },
+        {
+          "key": "col(web_accounts_df.web_attr_09).alias(web_attr_09)"
+        },
+        {
+          "key": "col(web_accounts_df.web_attr_10).alias(web_attr_10)"
+        },
+        {
+          "key": "col(web_accounts_df.web_attr_11).alias(web_attr_11)"
+        },
+        {
+          "key": "col(web_accounts_df.web_attr_12).alias(web_attr_12)"
+        },
+        {
+          "key": "col(web_accounts_df.web_attr_13).alias(web_attr_13)"
+        },
+        {
+          "key": "col(web_accounts_df.web_attr_14).alias(web_attr_14)"
+        },
+        {
+          "key": "col(web_accounts_df.web_attr_15).alias(web_attr_15)"
+        },
+        {
+          "key": "expr(LOWER(TRIM(web_accounts_df.email))).alias(email_norm)"
+        },
+        {
+          "key": "expr(REGEXP_REPLACE(web_accounts_df.phone, '[^0-9]', '')).alias(phone_norm)"
+        }
+      ]
+    },
+    {
+      "ID": "pos_base_df",
+      "Options": [
+        {
+          "key": "col(pos_members_df.member_id).alias(member_id)"
+        },
+        {
+          "key": "col(pos_members_df.loyalty_id).alias(loyalty_id)"
+        },
+        {
+          "key": "col(pos_members_df.phone).alias(phone)"
+        },
+        {
+          "key": "col(pos_members_df.store_id).alias(store_id)"
+        },
+        {
+          "key": "col(pos_members_df.join_date).alias(join_date)"
+        },
+        {
+          "key": "col(pos_members_df.tier).alias(tier)"
+        },
+        {
+          "key": "col(pos_members_df.points_balance).alias(points_balance)"
+        },
+        {
+          "key": "col(pos_members_df.last_visit).alias(last_visit)"
+        },
+        {
+          "key": "col(pos_members_df.pos_attr_01).alias(pos_attr_01)"
+        },
+        {
+          "key": "col(pos_members_df.pos_attr_02).alias(pos_attr_02)"
+        },
+        {
+          "key": "col(pos_members_df.pos_attr_03).alias(pos_attr_03)"
+        },
+        {
+          "key": "col(pos_members_df.pos_attr_04).alias(pos_attr_04)"
+        },
+        {
+          "key": "col(pos_members_df.pos_attr_05).alias(pos_attr_05)"
+        },
+        {
+          "key": "col(pos_members_df.pos_attr_06).alias(pos_attr_06)"
+        },
+        {
+          "key": "col(pos_members_df.pos_attr_07).alias(pos_attr_07)"
+        },
+        {
+          "key": "col(pos_members_df.pos_attr_08).alias(pos_attr_08)"
+        },
+        {
+          "key": "col(pos_members_df.pos_attr_09).alias(pos_attr_09)"
+        },
+        {
+          "key": "col(pos_members_df.pos_attr_10).alias(pos_attr_10)"
+        },
+        {
+          "key": "col(pos_members_df.pos_attr_11).alias(pos_attr_11)"
+        },
+        {
+          "key": "col(pos_members_df.pos_attr_12).alias(pos_attr_12)"
+        },
+        {
+          "key": "expr(REGEXP_REPLACE(pos_members_df.phone, '[^0-9]', '')).alias(phone_norm)"
+        }
+      ]
+    },
+    {
+      "ID": "crm_web_df",
+      "Options": [
+        {
+          "key": "expr(COALESCE(crm_base_df.crm_customer_id, web_base_df.crm_customer_id, CONCAT('W-', web_base_df.web_account_id))).alias(golden_id)"
+        },
+        {
+          "key": "col(crm_base_df.first_name).alias(first_name)"
+        },
+        {
+          "key": "col(crm_base_df.last_name).alias(last_name)"
+        },
+        {
+          "key": "expr(COALESCE(crm_base_df.email_norm, web_base_df.email_norm)).alias(email_norm)"
+        },
+        {
+          "key": "expr(COALESCE(crm_base_df.phone_norm, web_base_df.phone_norm)).alias(phone_norm)"
+        },
+        {
+          "key": "col(crm_base_df.loyalty_id).alias(loyalty_id)"
+        },
+        {
+          "key": "col(crm_base_df.segment).alias(segment)"
+        },
+        {
+          "key": "col(crm_base_df.city).alias(city)"
+        },
+        {
+          "key": "col(crm_base_df.state).alias(state)"
+        },
+        {
+          "key": "col(crm_base_df.country).alias(country)"
+        },
+        {
+          "key": "col(web_base_df.web_account_id).alias(web_account_id)"
+        },
+        {
+          "key": "col(web_base_df.signup_date).alias(signup_date)"
+        },
+        {
+          "key": "col(web_base_df.last_login).alias(last_login)"
+        },
+        {
+          "key": "col(web_base_df.marketing_opt_in).alias(marketing_opt_in)"
+        },
+        {
+          "key": "col(web_base_df.utm_source).alias(utm_source)"
+        }
+      ]
+    },
+    {
+      "ID": "crm_web_df.joinExpression",
+      "Options": [
+        {
+          "key": "expr(crm_base_df.email_norm == web_base_df.email_norm)"
+        },
+        {
+          "key": "expr(crm_base_df.phone_norm == web_base_df.phone_norm)"
+        },
+        {
+          "key": "expr(crm_base_df.crm_customer_id == web_base_df.crm_customer_id)"
+        }
+      ]
+    },
+    {
+      "ID": "id_pos_df",
+      "Options": [
+        {
+          "key": "col(crm_web_df.golden_id).alias(golden_id)"
+        },
+        {
+          "key": "col(crm_web_df.first_name).alias(first_name)"
+        },
+        {
+          "key": "col(crm_web_df.last_name).alias(last_name)"
+        },
+        {
+          "key": "col(crm_web_df.email_norm).alias(email_norm)"
+        },
+        {
+          "key": "col(crm_web_df.phone_norm).alias(phone_norm)"
+        },
+        {
+          "key": "col(crm_web_df.loyalty_id).alias(loyalty_id)"
+        },
+        {
+          "key": "col(crm_web_df.segment).alias(segment)"
+        },
+        {
+          "key": "col(crm_web_df.city).alias(city)"
+        },
+        {
+          "key": "col(crm_web_df.state).alias(state)"
+        },
+        {
+          "key": "col(crm_web_df.country).alias(country)"
+        },
+        {
+          "key": "col(crm_web_df.web_account_id).alias(web_account_id)"
+        },
+        {
+          "key": "col(crm_web_df.signup_date).alias(signup_date)"
+        },
+        {
+          "key": "col(crm_web_df.last_login).alias(last_login)"
+        },
+        {
+          "key": "col(crm_web_df.marketing_opt_in).alias(marketing_opt_in)"
+        },
+        {
+          "key": "col(crm_web_df.utm_source).alias(utm_source)"
+        },
+        {
+          "key": "col(pos_base_df.member_id).alias(member_id)"
+        },
+        {
+          "key": "col(pos_base_df.tier).alias(tier)"
+        },
+        {
+          "key": "col(pos_base_df.points_balance).alias(points_balance)"
+        },
+        {
+          "key": "col(pos_base_df.last_visit).alias(last_visit)"
+        }
+      ]
+    },
+    {
+      "ID": "id_pos_df.joinExpression",
+      "Options": [
+        {
+          "key": "expr(crm_web_df.loyalty_id == pos_base_df.loyalty_id)"
+        },
+        {
+          "key": "expr(crm_web_df.phone_norm == pos_base_df.phone_norm)"
+        }
+      ]
+    },
+    {
+      "ID": "id_support_df",
+      "Options": [
+        {
+          "key": "col(id_pos_df.golden_id).alias(golden_id)"
+        },
+        {
+          "key": "col(id_pos_df.first_name).alias(first_name)"
+        },
+        {
+          "key": "col(id_pos_df.last_name).alias(last_name)"
+        },
+        {
+          "key": "col(id_pos_df.email_norm).alias(email_norm)"
+        },
+        {
+          "key": "col(id_pos_df.phone_norm).alias(phone_norm)"
+        },
+        {
+          "key": "col(id_pos_df.loyalty_id).alias(loyalty_id)"
+        },
+        {
+          "key": "col(id_pos_df.segment).alias(segment)"
+        },
+        {
+          "key": "col(id_pos_df.city).alias(city)"
+        },
+        {
+          "key": "col(id_pos_df.state).alias(state)"
+        },
+        {
+          "key": "col(id_pos_df.country).alias(country)"
+        },
+        {
+          "key": "col(id_pos_df.web_account_id).alias(web_account_id)"
+        },
+        {
+          "key": "col(id_pos_df.signup_date).alias(signup_date)"
+        },
+        {
+          "key": "col(id_pos_df.last_login).alias(last_login)"
+        },
+        {
+          "key": "col(id_pos_df.marketing_opt_in).alias(marketing_opt_in)"
+        },
+        {
+          "key": "col(id_pos_df.utm_source).alias(utm_source)"
+        },
+        {
+          "key": "col(id_pos_df.member_id).alias(member_id)"
+        },
+        {
+          "key": "col(id_pos_df.tier).alias(tier)"
+        },
+        {
+          "key": "col(id_pos_df.points_balance).alias(points_balance)"
+        },
+        {
+          "key": "col(id_pos_df.last_visit).alias(last_visit)"
+        },
+        {
+          "key": "col(support_contacts_df.open_tickets).alias(open_tickets)"
+        },
+        {
+          "key": "col(support_contacts_df.last_ticket_date).alias(last_ticket_date)"
+        }
+      ]
+    },
+    {
+      "ID": "id_support_df.joinExpression",
+      "Options": [
+        {
+          "key": "expr(id_pos_df.email_norm == LOWER(support_contacts_df.email))"
+        }
+      ]
+    },
+    {
+      "ID": "consented_df",
+      "Options": [
+        {
+          "key": "col(id_support_df.golden_id).alias(golden_id)"
+        },
+        {
+          "key": "col(id_support_df.first_name).alias(first_name)"
+        },
+        {
+          "key": "col(id_support_df.last_name).alias(last_name)"
+        },
+        {
+          "key": "col(id_support_df.email_norm).alias(email_norm)"
+        },
+        {
+          "key": "col(id_support_df.phone_norm).alias(phone_norm)"
+        },
+        {
+          "key": "col(id_support_df.loyalty_id).alias(loyalty_id)"
+        },
+        {
+          "key": "col(id_support_df.segment).alias(segment)"
+        },
+        {
+          "key": "col(id_support_df.city).alias(city)"
+        },
+        {
+          "key": "col(id_support_df.state).alias(state)"
+        },
+        {
+          "key": "col(id_support_df.country).alias(country)"
+        },
+        {
+          "key": "col(id_support_df.web_account_id).alias(web_account_id)"
+        },
+        {
+          "key": "col(id_support_df.signup_date).alias(signup_date)"
+        },
+        {
+          "key": "col(id_support_df.last_login).alias(last_login)"
+        },
+        {
+          "key": "col(id_support_df.marketing_opt_in).alias(marketing_opt_in)"
+        },
+        {
+          "key": "col(id_support_df.utm_source).alias(utm_source)"
+        },
+        {
+          "key": "col(id_support_df.member_id).alias(member_id)"
+        },
+        {
+          "key": "col(id_support_df.tier).alias(tier)"
+        },
+        {
+          "key": "col(id_support_df.points_balance).alias(points_balance)"
+        },
+        {
+          "key": "col(id_support_df.last_visit).alias(last_visit)"
+        },
+        {
+          "key": "col(id_support_df.open_tickets).alias(open_tickets)"
+        },
+        {
+          "key": "col(id_support_df.last_ticket_date).alias(last_ticket_date)"
+        }
+      ]
+    },
+    {
+      "ID": "consented_df.joinExpression",
+      "Options": [
+        {
+          "key": "expr(id_support_df.golden_id == consent_df.customer_id)"
+        }
+      ]
+    },
+    {
+      "ID": "consented_df.srcBFilter",
+      "Options": [
+        {
+          "key": "expr(consent_df.channel IN ('EMAIL', 'SMS'))"
+        },
+        {
+          "key": "expr(consent_df.granted == TRUE)"
+        }
+      ]
+    },
+    {
+      "ID": "c360_df",
+      "Options": [
+        {
+          "key": "col(consented_df.golden_id).alias(golden_id)"
+        },
+        {
+          "key": "col(consented_df.first_name).alias(first_name)"
+        },
+        {
+          "key": "col(consented_df.last_name).alias(last_name)"
+        },
+        {
+          "key": "col(consented_df.email_norm).alias(email_norm)"
+        },
+        {
+          "key": "col(consented_df.phone_norm).alias(phone_norm)"
+        },
+        {
+          "key": "col(consented_df.loyalty_id).alias(loyalty_id)"
+        },
+        {
+          "key": "col(consented_df.segment).alias(segment)"
+        },
+        {
+          "key": "col(consented_df.city).alias(city)"
+        },
+        {
+          "key": "col(consented_df.state).alias(state)"
+        },
+        {
+          "key": "col(consented_df.country).alias(country)"
+        },
+        {
+          "key": "col(consented_df.web_account_id).alias(web_account_id)"
+        },
+        {
+          "key": "col(consented_df.signup_date).alias(signup_date)"
+        },
+        {
+          "key": "col(consented_df.last_login).alias(last_login)"
+        },
+        {
+          "key": "col(consented_df.marketing_opt_in).alias(marketing_opt_in)"
+        },
+        {
+          "key": "col(consented_df.utm_source).alias(utm_source)"
+        },
+        {
+          "key": "col(consented_df.member_id).alias(member_id)"
+        },
+        {
+          "key": "col(consented_df.tier).alias(tier)"
+        },
+        {
+          "key": "col(consented_df.points_balance).alias(points_balance)"
+        },
+        {
+          "key": "col(consented_df.last_visit).alias(last_visit)"
+        },
+        {
+          "key": "col(consented_df.open_tickets).alias(open_tickets)"
+        },
+        {
+          "key": "col(consented_df.last_ticket_date).alias(last_ticket_date)"
+        },
+        {
+          "key": "col(orders_agg_df.order_count).alias(order_count)"
+        },
+        {
+          "key": "col(orders_agg_df.lifetime_value).alias(lifetime_value)"
+        },
+        {
+          "key": "col(orders_agg_df.last_order_date).alias(last_order_date)"
+        },
+        {
+          "key": "expr(DATEDIFF(DATE '${as_of_date}', orders_agg_df.last_order_date)).alias(days_since_order)"
+        }
+      ]
+    },
+    {
+      "ID": "c360_df.joinExpression",
+      "Options": [
+        {
+          "key": "expr(consented_df.golden_id == orders_agg_df.customer_ref)"
+        }
+      ]
+    },
+    {
+      "ID": "c360_df.srcBFilter",
+      "Options": [
+        {
+          "key": "expr(orders_agg_df.order_count >= ${min_orders})"
+        }
+      ]
+    },
+    {
+      "ID": "c360_df.sort",
+      "Options": [
+        {
+          "key": "col(lifetime_value).desc()"
+        }
+      ]
+    },
+    {
+      "ID": "suppressed_df",
+      "Options": [
+        {
+          "key": "col(consent_df.customer_id).alias(customer_id)"
+        }
+      ]
+    },
+    {
+      "ID": "suppressed_df.srcFilter",
+      "Options": [
+        {
+          "key": "expr(consent_df.opt_out == 'Y')"
+        }
+      ]
+    },
+    {
+      "ID": "segment_sql_df.query",
+      "Options": [
+        {
+          "key": "SELECT c.*, NTILE(10) OVER (ORDER BY c.lifetime_value DESC) AS value_decile, CASE WHEN c.days_since_order > 365 THEN 'LAPSED' WHEN c.days_since_order > 90 THEN 'AT_RISK' ELSE 'ACTIVE' END AS lifecycle FROM c360_df c LEFT ANTI JOIN suppressed_df s ON c.golden_id = s.customer_id"
+        }
+      ]
+    },
+    {
+      "ID": "dedupe_sql_df.query",
+      "Options": [
+        {
+          "key": "SELECT * FROM (SELECT s.*, ROW_NUMBER() OVER (PARTITION BY s.email_norm ORDER BY s.lifetime_value DESC) AS rn FROM segment_sql_df s) t WHERE rn = 1"
+        }
+      ]
+    },
+    {
+      "ID": "email_list_df",
+      "Options": [
+        {
+          "key": "col(segment_sql_df.golden_id).alias(golden_id)"
+        },
+        {
+          "key": "col(segment_sql_df.email_norm).alias(email_norm)"
+        },
+        {
+          "key": "col(segment_sql_df.phone_norm).alias(phone_norm)"
+        },
+        {
+          "key": "col(segment_sql_df.lifecycle).alias(lifecycle)"
+        }
+      ]
+    },
+    {
+      "ID": "email_list_df.srcFilter",
+      "Options": [
+        {
+          "key": "expr(segment_sql_df.email_norm IS NOT NULL)"
+        }
+      ]
+    },
+    {
+      "ID": "sms_list_df",
+      "Options": [
+        {
+          "key": "col(segment_sql_df.golden_id).alias(golden_id)"
+        },
+        {
+          "key": "col(segment_sql_df.email_norm).alias(email_norm)"
+        },
+        {
+          "key": "col(segment_sql_df.phone_norm).alias(phone_norm)"
+        },
+        {
+          "key": "col(segment_sql_df.lifecycle).alias(lifecycle)"
+        }
+      ]
+    },
+    {
+      "ID": "sms_list_df.srcFilter",
+      "Options": [
+        {
+          "key": "expr(segment_sql_df.phone_norm IS NOT NULL AND segment_sql_df.marketing_opt_in == 'Y')"
+        }
+      ]
+    },
+    {
+      "ID": "contact_list_df.sourceA",
+      "Options": [
+        {
+          "key": "col(email_list_df.golden_id).alias(golden_id)"
+        },
+        {
+          "key": "col(email_list_df.email_norm).alias(email_norm)"
+        },
+        {
+          "key": "col(email_list_df.phone_norm).alias(phone_norm)"
+        },
+        {
+          "key": "col(email_list_df.lifecycle).alias(lifecycle)"
+        }
+      ]
+    },
+    {
+      "ID": "contact_list_df.sourceB",
+      "Options": [
+        {
+          "key": "col(sms_list_df.golden_id).alias(golden_id)"
+        },
+        {
+          "key": "col(sms_list_df.email_norm).alias(email_norm)"
+        },
+        {
+          "key": "col(sms_list_df.phone_norm).alias(phone_norm)"
+        },
+        {
+          "key": "col(sms_list_df.lifecycle).alias(lifecycle)"
+        }
+      ]
+    },
+    {
+      "ID": "churn_flags_df",
+      "Options": [
+        {
+          "key": "col(c360_df.golden_id).alias(golden_id)"
+        },
+        {
+          "key": "col(pos_base_df.tier).alias(tier)"
+        },
+        {
+          "key": "expr(CASE WHEN pos_base_df.last_visit < DATE_SUB(DATE '${as_of_date}', 180) THEN 1 ELSE 0 END).alias(store_lapsed)"
+        }
+      ]
+    },
+    {
+      "ID": "churn_flags_df.joinExpression",
+      "Options": [
+        {
+          "key": "expr(pos_base_df.loyalty_id == c360_df.loyalty_id)"
+        }
+      ]
+    },
+    {
+      "ID": "crm_orders_df",
+      "Options": [
+        {
+          "key": "col(crm_customers_df.crm_customer_id).alias(crm_customer_id)"
+        },
+        {
+          "key": "col(orders_agg_df.lifetime_value).alias(lifetime_value)"
+        }
+      ]
+    },
+    {
+      "ID": "crm_orders_df.joinExpression",
+      "Options": [
+        {
+          "key": "expr(crm_customers_df.crm_customer_id == orders_agg_df.customer_ref)"
+        }
+      ]
+    },
+    {
+      "ID": "crm_orders_count_df",
+      "Options": [
+        {
+          "key": "col(crm_customers_df.crm_customer_id).alias(crm_customer_id)"
+        },
+        {
+          "key": "col(orders_agg_df.order_count).alias(order_count)"
+        }
+      ]
+    },
+    {
+      "ID": "crm_orders_count_df.joinExpression",
+      "Options": [
+        {
+          "key": "expr(crm_customers_df.crm_customer_id == orders_agg_df.customer_ref)"
+        }
+      ]
+    },
+    {
+      "ID": "c360_ltv_df",
+      "Options": [
+        {
+          "key": "col(c360_df.golden_id).alias(golden_id)"
+        },
+        {
+          "key": "col(c360_df.lifetime_value).alias(lifetime_value)"
+        }
+      ]
+    },
+    {
+      "ID": "c360_recency_df",
+      "Options": [
+        {
+          "key": "col(c360_df.golden_id).alias(golden_id)"
+        },
+        {
+          "key": "col(c360_df.days_since_order).alias(days_since_order)"
+        }
+      ]
+    }
+  ],
+  "derivedDfPipelineMapSrcMap": [
+    {
+      "ID": "crm_base_df",
+      "Options": [
+        {
+          "key": "source",
+          "value": "crm_customers_df"
+        }
+      ]
+    },
+    {
+      "ID": "web_base_df",
+      "Options": [
+        {
+          "key": "source",
+          "value": "web_accounts_df"
+        }
+      ]
+    },
+    {
+      "ID": "pos_base_df",
+      "Options": [
+        {
+          "key": "source",
+          "value": "pos_members_df"
+        }
+      ]
+    },
+    {
+      "ID": "suppressed_df",
+      "Options": [
+        {
+          "key": "source",
+          "value": "consent_df"
+        }
+      ]
+    },
+    {
+      "ID": "email_list_df",
+      "Options": [
+        {
+          "key": "source",
+          "value": "segment_sql_df"
+        }
+      ]
+    },
+    {
+      "ID": "sms_list_df",
+      "Options": [
+        {
+          "key": "source",
+          "value": "segment_sql_df"
+        }
+      ]
+    },
+    {
+      "ID": "c360_ltv_df",
+      "Options": [
+        {
+          "key": "source",
+          "value": "c360_df"
+        }
+      ]
+    },
+    {
+      "ID": "c360_recency_df",
+      "Options": [
+        {
+          "key": "source",
+          "value": "c360_df"
+        }
+      ]
+    }
+  ],
+  "derivedDfPipelineJoiSrcMap": [
+    {
+      "ID": "crm_web_df",
+      "Options": [
+        {
+          "key": "joinType",
+          "value": "full"
+        },
+        {
+          "key": "sourceA",
+          "value": "crm_base_df"
+        },
+        {
+          "key": "sourceB",
+          "value": "web_base_df"
+        }
+      ]
+    },
+    {
+      "ID": "id_pos_df",
+      "Options": [
+        {
+          "key": "joinType",
+          "value": "left"
+        },
+        {
+          "key": "sourceA",
+          "value": "crm_web_df"
+        },
+        {
+          "key": "sourceB",
+          "value": "pos_base_df"
+        }
+      ]
+    },
+    {
+      "ID": "id_support_df",
+      "Options": [
+        {
+          "key": "joinType",
+          "value": "left"
+        },
+        {
+          "key": "sourceA",
+          "value": "id_pos_df"
+        },
+        {
+          "key": "sourceB",
+          "value": "support_contacts_df"
+        }
+      ]
+    },
+    {
+      "ID": "consented_df",
+      "Options": [
+        {
+          "key": "joinType",
+          "value": "semi"
+        },
+        {
+          "key": "sourceA",
+          "value": "id_support_df"
+        },
+        {
+          "key": "sourceB",
+          "value": "consent_df"
+        }
+      ]
+    },
+    {
+      "ID": "c360_df",
+      "Options": [
+        {
+          "key": "joinType",
+          "value": "left"
+        },
+        {
+          "key": "sourceA",
+          "value": "consented_df"
+        },
+        {
+          "key": "sourceB",
+          "value": "orders_agg_df"
+        }
+      ]
+    },
+    {
+      "ID": "contact_list_df",
+      "Options": [
+        {
+          "key": "sourceA",
+          "value": "email_list_df"
+        },
+        {
+          "key": "sourceB",
+          "value": "sms_list_df"
+        }
+      ]
+    },
+    {
+      "ID": "churn_flags_df",
+      "Options": [
+        {
+          "key": "joinType",
+          "value": "right"
+        },
+        {
+          "key": "sourceA",
+          "value": "pos_base_df"
+        },
+        {
+          "key": "sourceB",
+          "value": "c360_df"
+        }
+      ]
+    },
+    {
+      "ID": "crm_orders_df",
+      "Options": [
+        {
+          "key": "joinType",
+          "value": "left"
+        },
+        {
+          "key": "sourceA",
+          "value": "crm_customers_df"
+        },
+        {
+          "key": "sourceB",
+          "value": "orders_agg_df"
+        }
+      ]
+    },
+    {
+      "ID": "crm_orders_count_df",
+      "Options": [
+        {
+          "key": "joinType",
+          "value": "left"
+        },
+        {
+          "key": "sourceA",
+          "value": "crm_customers_df"
+        },
+        {
+          "key": "sourceB",
+          "value": "orders_agg_df"
+        }
+      ]
+    }
+  ],
+  "sourceDfPipeline": [
+    {
+      "ID": "crm_customers_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "jdbc"
+        },
+        {
+          "key": "connection",
+          "value": 10
+        },
+        {
+          "key": "source",
+          "value": 900000001
+        }
+      ]
+    },
+    {
+      "ID": "web_accounts_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "jdbc"
+        },
+        {
+          "key": "connection",
+          "value": 20
+        },
+        {
+          "key": "source",
+          "value": 900000002
+        }
+      ]
+    },
+    {
+      "ID": "pos_members_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "jdbc"
+        },
+        {
+          "key": "connection",
+          "value": 30
+        },
+        {
+          "key": "source",
+          "value": 900000003
+        }
+      ]
+    },
+    {
+      "ID": "support_contacts_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "parquet"
+        },
+        {
+          "key": "source",
+          "value": 900000004
+        }
+      ]
+    },
+    {
+      "ID": "orders_agg_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "jdbc"
+        },
+        {
+          "key": "connection",
+          "value": 30
+        },
+        {
+          "key": "source",
+          "value": 900000005
+        }
+      ]
+    },
+    {
+      "ID": "consent_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "hive"
+        },
+        {
+          "key": "connection",
+          "value": 40
+        },
+        {
+          "key": "source",
+          "value": 900000006
+        }
+      ]
+    }
+  ],
+  "derivedDfPipeline": [
+    {
+      "ID": "crm_base_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "map"
+        }
+      ]
+    },
+    {
+      "ID": "web_base_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "map"
+        }
+      ]
+    },
+    {
+      "ID": "pos_base_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "map"
+        }
+      ]
+    },
+    {
+      "ID": "crm_web_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "join"
+        }
+      ]
+    },
+    {
+      "ID": "id_pos_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "join"
+        }
+      ]
+    },
+    {
+      "ID": "id_support_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "join"
+        }
+      ]
+    },
+    {
+      "ID": "consented_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "join"
+        }
+      ]
+    },
+    {
+      "ID": "c360_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "join"
+        }
+      ]
+    },
+    {
+      "ID": "suppressed_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "map"
+        }
+      ]
+    },
+    {
+      "ID": "segment_sql_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "sql"
+        }
+      ]
+    },
+    {
+      "ID": "dedupe_sql_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "sql"
+        }
+      ]
+    },
+    {
+      "ID": "email_list_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "map"
+        }
+      ]
+    },
+    {
+      "ID": "sms_list_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "map"
+        }
+      ]
+    },
+    {
+      "ID": "contact_list_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "union"
+        }
+      ]
+    },
+    {
+      "ID": "churn_flags_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "join"
+        }
+      ]
+    },
+    {
+      "ID": "crm_orders_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "join"
+        }
+      ]
+    },
+    {
+      "ID": "crm_orders_count_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "join"
+        }
+      ]
+    },
+    {
+      "ID": "c360_ltv_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "map"
+        }
+      ]
+    },
+    {
+      "ID": "c360_recency_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "map"
+        }
+      ]
+    }
+  ],
+  "outputDfPipeline": [
+    {
+      "ID": "crm_orders_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "parquet"
+        },
+        {
+          "key": "target",
+          "value": 8001005
+        }
+      ]
+    },
+    {
+      "ID": "crm_orders_count_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "parquet"
+        },
+        {
+          "key": "target",
+          "value": 8001006
+        }
+      ]
+    },
+    {
+      "ID": "c360_ltv_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "parquet"
+        },
+        {
+          "key": "target",
+          "value": 8001007
+        }
+      ]
+    },
+    {
+      "ID": "c360_recency_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "parquet"
+        },
+        {
+          "key": "target",
+          "value": 8001008
+        }
+      ]
+    },
+    {
+      "ID": "dedupe_sql_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "parquet"
+        },
+        {
+          "key": "target",
+          "value": 8001001
+        }
+      ]
+    },
+    {
+      "ID": "contact_list_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "jdbc"
+        },
+        {
+          "key": "target",
+          "value": 8001002
+        },
+        {
+          "key": "connection",
+          "value": 10
+        }
+      ]
+    },
+    {
+      "ID": "c360_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "jdbc"
+        },
+        {
+          "key": "target",
+          "value": 8001003
+        },
+        {
+          "key": "connection",
+          "value": 30
+        }
+      ]
+    },
+    {
+      "ID": "churn_flags_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "parquet"
+        },
+        {
+          "key": "target",
+          "value": 8001004
+        }
+      ]
+    }
+  ],
+  "tgtDFsMP": [
+    {
+      "ID": "8001005.FORMAT",
+      "Options": [
+        {
+          "key": "parquet"
+        }
+      ]
+    },
+    {
+      "ID": "8001005.TABLE",
+      "Options": [
+        {
+          "key": "/data/out/c360/crm_orders"
+        }
+      ]
+    },
+    {
+      "ID": "8001006.FORMAT",
+      "Options": [
+        {
+          "key": "parquet"
+        }
+      ]
+    },
+    {
+      "ID": "8001006.TABLE",
+      "Options": [
+        {
+          "key": "/data/out/c360/crm_orders_count"
+        }
+      ]
+    },
+    {
+      "ID": "8001007.FORMAT",
+      "Options": [
+        {
+          "key": "parquet"
+        }
+      ]
+    },
+    {
+      "ID": "8001007.TABLE",
+      "Options": [
+        {
+          "key": "/data/out/c360/c360_ltv"
+        }
+      ]
+    },
+    {
+      "ID": "8001008.FORMAT",
+      "Options": [
+        {
+          "key": "parquet"
+        }
+      ]
+    },
+    {
+      "ID": "8001008.TABLE",
+      "Options": [
+        {
+          "key": "/data/out/c360/c360_recency"
+        }
+      ]
+    },
+    {
+      "ID": "8001001.FORMAT",
+      "Options": [
+        {
+          "key": "parquet"
+        }
+      ]
+    },
+    {
+      "ID": "8001001.TABLE",
+      "Options": [
+        {
+          "key": "/data/out/c360/golden_customers"
+        }
+      ]
+    },
+    {
+      "ID": "8001002.FORMAT",
+      "Options": [
+        {
+          "key": "jdbc"
+        }
+      ]
+    },
+    {
+      "ID": "8001002.TABLE",
+      "Options": [
+        {
+          "key": "marketing.contact_list"
+        }
+      ]
+    },
+    {
+      "ID": "8001003.FORMAT",
+      "Options": [
+        {
+          "key": "jdbc"
+        }
+      ]
+    },
+    {
+      "ID": "8001003.TABLE",
+      "Options": [
+        {
+          "key": "C360_CUSTOMER"
+        }
+      ]
+    },
+    {
+      "ID": "8001004.FORMAT",
+      "Options": [
+        {
+          "key": "parquet"
+        }
+      ]
+    },
+    {
+      "ID": "8001004.TABLE",
+      "Options": [
+        {
+          "key": "/data/out/c360/churn_flags"
+        }
+      ]
+    }
+  ],
+  "tgtDFsOptionsMP": [
+    {
+      "ID": "8001005.OPTIONS",
+      "Options": [
+        {
+          "key": "mode",
+          "value": "overwrite"
+        }
+      ]
+    },
+    {
+      "ID": "8001006.OPTIONS",
+      "Options": [
+        {
+          "key": "mode",
+          "value": "overwrite"
+        }
+      ]
+    },
+    {
+      "ID": "8001007.OPTIONS",
+      "Options": [
+        {
+          "key": "mode",
+          "value": "overwrite"
+        }
+      ]
+    },
+    {
+      "ID": "8001008.OPTIONS",
+      "Options": [
+        {
+          "key": "mode",
+          "value": "overwrite"
+        }
+      ]
+    },
+    {
+      "ID": "8001001.OPTIONS",
+      "Options": [
+        {
+          "key": "mode",
+          "value": "overwrite"
+        }
+      ]
+    },
+    {
+      "ID": "8001002.OPTIONS",
+      "Options": [
+        {
+          "key": "mode",
+          "value": "overwrite"
+        },
+        {
+          "key": "truncate",
+          "value": "true"
+        }
+      ]
+    },
+    {
+      "ID": "8001003.OPTIONS",
+      "Options": [
+        {
+          "key": "mode",
+          "value": "overwrite"
+        }
+      ]
+    },
+    {
+      "ID": "8001004.OPTIONS",
+      "Options": [
+        {
+          "key": "mode",
+          "value": "append"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,346 @@
+{
+  "variablesMP": [
+    {
+      "ID": "ORDER_FULFILLMENT_JOB",
+      "Options": [
+        {
+          "key": "start_date",
+          "value": "2025-10-01"
+        },
+        {
+          "key": "end_date",
+          "value": "2025-12-31"
+        },
+        {
+          "key": "min_order_value",
+          "value": 50
+        },
+        {
+          "key": "delay_threshold_days",
+          "value": 3
+        }
+      ]
+    }
+  ],
+  "connectionDetailsMP": [
+    {
+      "ID": 10,
+      "Options": [
+        {
+          "key": "driver",
+          "value": "oracle.jdbc.OracleDriver"
+        },
+        {
+          "key": "url",
+          "value": "jdbc:oracle:thin:@oracle-db:1521/ORCL"
+        },
+        {
+          "key": "user",
+          "value": "oms_reader"
+        },
+        {
+          "key": "password",
+          "value": "REDACTED"
+        },
+        {
+          "key": "fetchsize",
+          "value": 5000
+        }
+      ]
+    },
+    {
+      "ID": 20,
+      "Options": [
+        {
+          "key": "driver",
+          "value": "com.mysql.cj.jdbc.Driver"
+        },
+        {
+          "key": "url",
+          "value": "jdbc:mysql://mysql-db:3306/catalog_db"
+        },
+        {
+          "key": "user",
+          "value": "catalog_reader"
+        },
+        {
+          "key": "password",
+          "value": "REDACTED"
+        }
+      ]
+    }
+  ],
+  "srcDFsOptionsMP": [
+    {
+      "ID": "500100001.OPTIONS",
+      "Options": [
+        {
+          "key": "query",
+          "value": "SELECT order_id, customer_id, product_id, warehouse_id, promo_code, quantity, unit_price, order_date, promised_date, shipped_date, status FROM orders WHERE order_date BETWEEN DATE '${start_date}' AND DATE '${end_date}' AND unit_price * quantity >= ${min_order_value}"
+        }
+      ]
+    },
+    {
+      "ID": "500100002.OPTIONS",
+      "Options": [
+        {
+          "key": "dbtable",
+          "value": "product_catalog"
+        }
+      ]
+    },
+    {
+      "ID": "500100003.OPTIONS",
+      "Options": [
+        {
+          "key": "dbtable",
+          "value": "warehouses"
+        }
+      ]
+    },
+    {
+      "ID": "500100004.OPTIONS",
+      "Options": [
+        {
+          "key": "dbtable",
+          "value": "promo_codes"
+        }
+      ]
+    }
+  ],
+  "derivedDfPipelineMappingMap": [
+    {
+      "ID": "enriched_orders_df.query",
+      "Options": [
+        {
+          "key": "SELECT o.order_id, o.customer_id, o.quantity, o.unit_price, o.quantity * o.unit_price AS line_total, o.order_date, o.promised_date, o.shipped_date, o.status, DATEDIFF(o.shipped_date, o.promised_date) AS delay_days, p.product_name, p.category, p.sub_category, w.warehouse_name, w.region, w.country, COALESCE(pr.discount_pct, 0) AS promo_discount_pct, COALESCE(pr.campaign_name, 'NO_PROMO') AS campaign_name FROM orders_df o JOIN product_catalog_df p ON o.product_id = p.product_id JOIN warehouses_df w ON o.warehouse_id = w.warehouse_id LEFT JOIN promo_codes_df pr ON o.promo_code = pr.promo_code WHERE o.status IN ('SHIPPED', 'DELIVERED')"
+        }
+      ]
+    },
+    {
+      "ID": "revenue_by_category_df.query",
+      "Options": [
+        {
+          "key": "SELECT category, sub_category, region, campaign_name, COUNT(order_id) AS total_orders, SUM(line_total) AS gross_revenue, SUM(line_total * promo_discount_pct / 100) AS total_discount, SUM(line_total * (1 - promo_discount_pct / 100)) AS net_revenue, AVG(delay_days) AS avg_delay_days, SUM(CASE WHEN delay_days > ${delay_threshold_days} THEN 1 ELSE 0 END) AS delayed_order_count, ROUND(SUM(CASE WHEN delay_days > ${delay_threshold_days} THEN 1 ELSE 0 END) * 100.0 / COUNT(order_id), 2) AS delay_rate_pct FROM enriched_orders_df GROUP BY category, sub_category, region, campaign_name"
+        }
+      ]
+    },
+    {
+      "ID": "delayed_orders_df.query",
+      "Options": [
+        {
+          "key": "SELECT order_id, customer_id, product_name, category, warehouse_name, region, line_total, order_date, promised_date, shipped_date, delay_days, campaign_name, RANK() OVER (PARTITION BY region ORDER BY delay_days DESC) AS delay_rank_in_region FROM enriched_orders_df WHERE delay_days > ${delay_threshold_days}"
+        }
+      ]
+    }
+  ],
+  "sourceDfPipeline": [
+    {
+      "ID": "orders_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "jdbc"
+        },
+        {
+          "key": "connection",
+          "value": 10
+        },
+        {
+          "key": "source",
+          "value": 500100001
+        }
+      ]
+    },
+    {
+      "ID": "product_catalog_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "jdbc"
+        },
+        {
+          "key": "connection",
+          "value": 20
+        },
+        {
+          "key": "source",
+          "value": 500100002
+        },
+        {
+          "key": "broadcast",
+          "value": true
+        }
+      ]
+    },
+    {
+      "ID": "warehouses_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "jdbc"
+        },
+        {
+          "key": "connection",
+          "value": 20
+        },
+        {
+          "key": "source",
+          "value": 500100003
+        },
+        {
+          "key": "broadcast",
+          "value": true
+        }
+      ]
+    },
+    {
+      "ID": "promo_codes_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "jdbc"
+        },
+        {
+          "key": "connection",
+          "value": 20
+        },
+        {
+          "key": "source",
+          "value": 500100004
+        },
+        {
+          "key": "broadcast",
+          "value": true
+        }
+      ]
+    }
+  ],
+  "derivedDfPipeline": [
+    {
+      "ID": "enriched_orders_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "sql"
+        }
+      ]
+    },
+    {
+      "ID": "revenue_by_category_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "sql"
+        }
+      ]
+    },
+    {
+      "ID": "delayed_orders_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "sql"
+        }
+      ]
+    }
+  ],
+  "outputDfPipeline": [
+    {
+      "ID": "revenue_by_category_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "parquet"
+        },
+        {
+          "key": "target",
+          "value": 6001001
+        }
+      ]
+    },
+    {
+      "ID": "delayed_orders_df",
+      "Options": [
+        {
+          "key": "type",
+          "value": "jdbc"
+        },
+        {
+          "key": "target",
+          "value": 6001002
+        },
+        {
+          "key": "connection",
+          "value": 10
+        }
+      ]
+    }
+  ],
+  "tgtDFsMP": [
+    {
+      "ID": "6001001.FORMAT",
+      "Options": [
+        {
+          "key": "parquet"
+        }
+      ]
+    },
+    {
+      "ID": "6001001.TABLE",
+      "Options": [
+        {
+          "key": "/data/output/order_fulfillment/revenue_by_category"
+        }
+      ]
+    },
+    {
+      "ID": "6001002.FORMAT",
+      "Options": [
+        {
+          "key": "jdbc"
+        }
+      ]
+    },
+    {
+      "ID": "6001002.TABLE",
+      "Options": [
+        {
+          "key": "order_delayed_report"
+        }
+      ]
+    }
+  ],
+  "tgtDFsOptionsMP": [
+    {
+      "ID": "6001001.OPTIONS",
+      "Options": [
+        {
+          "key": "mode",
+          "value": "overwrite"
+        },
+        {
+          "key": "compression",
+          "value": "snappy"
+        },
+        {
+          "key": "partitionBy",
+          "value": "region"
+        }
+      ]
+    },
+    {
+      "ID": "6001002.OPTIONS",
+      "Options": [
+        {
+          "key": "mode",
+          "value": "overwrite"
+        },
+        {
+          "key": "batchsize",
+          "value": 2000
+        }
+      ]
+    }
+  ]
+}
